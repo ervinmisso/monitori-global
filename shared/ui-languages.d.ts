@@ -1,4 +1,4 @@
-export const UI_LANGUAGES: readonly ['en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl', 'sv', 'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi', 'sw'];
+export const UI_LANGUAGES: readonly ['en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl', 'sv', 'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi', 'sw', 'sq'];
 export type UiLanguage = typeof UI_LANGUAGES[number];
 export const UI_LANGUAGE_SET: ReadonlySet<string>;
 export const RTL_UI_LANGUAGES: readonly ['ar', 'fa'];

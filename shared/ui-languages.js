@@ -7,10 +7,10 @@
  * literal (scripts regex-parse it); tests/ui-languages.test.mjs pins them.
  */
 
-/** @type {readonly ['en','bg','cs','fr','de','el','es','hr','hu','it','pl','pt','nl','sv','ru','uk','ar','fa','zh','zh-TW','ja','ko','ro','tr','th','vi','hi','sw']} */
+/** @type {readonly ['en','bg','cs','fr','de','el','es','hr','hu','it','pl','pt','nl','sv','ru','uk','ar','fa','zh','zh-TW','ja','ko','ro','tr','th','vi','hi','sw','sq']} */
 export const UI_LANGUAGES = Object.freeze([
   'en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl', 'sv',
-  'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi', 'sw',
+  'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi', 'sw', 'sq',
 ]);
 
 /** @type {ReadonlySet<string>} */
@@ -31,7 +31,7 @@ export const UI_LANGUAGE_NAMES = Object.freeze({
   pt: 'Portuguese', nl: 'Dutch', sv: 'Swedish', sw: 'Swahili', ru: 'Russian',
   uk: 'Ukrainian', ar: 'Arabic', fa: 'Persian', zh: 'Simplified Chinese',
   'zh-TW': 'Traditional Chinese', ja: 'Japanese', ko: 'Korean', ro: 'Romanian',
-  tr: 'Turkish', th: 'Thai', vi: 'Vietnamese', hi: 'Hindi',
+  tr: 'Turkish', th: 'Thai', vi: 'Vietnamese', hi: 'Hindi', sq: 'Albanian',
 });
 
 /**

@@ -1,0 +1,984 @@
+{
+  "shell": {
+    "documentTitle": "Monitori Global — Paneli i Inteligjencës Globale në Kohë Reale",
+    "metaDescription": "Platformë inteligjence globale në kohë reale. Konflikte, tregje, çështje ushtarake dhe inteligjencë e burimeve të hapura në një pamje të vetme.",
+    "offlineTitle": "Jeni jashtë linje",
+    "offlineMessage": "Monitori Global kërkon lidhje interneti për të dhënat e inteligjencës në kohë reale.",
+    "offlineRetry": "Provo përsëri"
+  },
+  "header": {
+    "world": "BOTA",
+    "tech": "TEKNOLOGJI",
+    "live": "DREJTPËRDREJT",
+    "cached": "I RUAJTUR",
+    "unavailable": "JO I DISPONUESHËM",
+    "search": "Kërko",
+    "searchPlaceholder": "Kërko vend, temë, simbol, panel…",
+    "searchMobilePlaceholder": "Kërko vend, temë…",
+    "settings": "CILËSIMET",
+    "sources": "BURIMET",
+    "copyLink": "Lidhja",
+    "embed": "Ngulit",
+    "downloadApp": "Shkarko aplikacionin",
+    "fullscreen": "Ekran i plotë",
+    "pinMap": "Fiksoje hartën lart",
+    "selectRegion": "Zgjidh rajonin",
+    "viewOnGitHub": "Shiko në GitHub",
+    "filterSources": "Filtro burimet...",
+    "sourcesEnabled": "{{enabled}}/{{total}} aktive",
+    "finance": "FINANCA",
+    "commodity": "MALLRA",
+    "energy": "ENERGJI",
+    "panelDisplayCaption": "Zgjidh cilat panele shfaqen në panelin kryesor",
+    "tabSettings": "Cilësimet",
+    "tabPanels": "Panelet",
+    "tabSources": "Burimet",
+    "tabNotifications": "Njoftimet",
+    "languageLabel": "Gjuha",
+    "sourceRegionAll": "Të gjitha",
+    "sourceRegionWorldwide": "Në mbarë botën",
+    "sourceRegionUS": "Shtetet e Bashkuara",
+    "sourceRegionMiddleEast": "Lindja e Mesme",
+    "sourceRegionAfrica": "Afrika",
+    "sourceRegionLatAm": "Amerika Latine",
+    "sourceRegionAsiaPacific": "Azia–Paqësor",
+    "sourceRegionEurope": "Evropa",
+    "sourceRegionTopical": "Tematike",
+    "sourceRegionIntel": "Inteligjencë",
+    "sourceRegionTechNews": "Lajme teknologjike",
+    "sourceRegionAiMl": "AI dhe mësimi i makinës",
+    "sourceRegionStartupsVc": "Startup-e dhe kapital sipërmarrjeje",
+    "sourceRegionRegionalTech": "Ekosisteme rajonale",
+    "sourceRegionDeveloper": "Zhvillues",
+    "sourceRegionCybersecurity": "Siguria kibernetike",
+    "sourceRegionTechPolicy": "Politika dhe kërkime",
+    "sourceRegionTechMedia": "Media dhe podkaste",
+    "sourceRegionMarkets": "Tregjet dhe analiza",
+    "sourceRegionFixedIncomeFx": "Të ardhura fikse dhe këmbim valutor",
+    "sourceRegionCommodities": "Mallra",
+    "sourceRegionCryptoDigital": "Kripto dhe dixhitale",
+    "sourceRegionCentralBanks": "Bankat qendrore dhe ekonomia",
+    "sourceRegionDeals": "Marrëveshje dhe korporata",
+    "sourceRegionFinRegulation": "Rregullimi financiar",
+    "sourceRegionGulfMena": "Gjiri, Lindja e Mesme dhe Afrika Veriore",
+    "filterPanels": "Filtro panelet...",
+    "resetLayout": "Rivendos paraqitjen",
+    "resetLayoutTooltip": "Rikthe renditjen e paracaktuar të paneleve",
+    "unsavedChanges": "Keni ndryshime të paruajtura në panele. Dëshironi t'i hidhni poshtë?",
+    "panelCatCore": "Bazë",
+    "panelCatIntelligence": "Inteligjencë",
+    "panelCatCorrelation": "Korrelacion",
+    "panelCatRegionalNews": "Lajme rajonale",
+    "panelCatMarketsFinance": "Tregjet dhe financa",
+    "panelCatTopical": "Tematike",
+    "panelCatDataTracking": "Të dhëna dhe gjurmim",
+    "panelCatTechAi": "Teknologji dhe AI",
+    "panelCatStartupsVc": "Startup-e dhe kapital sipërmarrjeje",
+    "panelCatSecurityPolicy": "Siguri dhe politika",
+    "panelCatMarkets": "Tregjet",
+    "panelCatFixedIncomeFx": "Të ardhura fikse dhe këmbim valutor",
+    "panelCatCommodities": "Mallra",
+    "panelCatCryptoDigital": "Kripto dhe dixhitale",
+    "panelCatCentralBanks": "Bankat qendrore dhe ekonomia",
+    "panelCatDeals": "Marrëveshje dhe institucionale",
+    "panelCatGulfMena": "Gjiri, Lindja e Mesme dhe Afrika Veriore",
+    "panelCatCommodityPrices": "Çmime dhe tregje",
+    "panelCatMining": "Miniera dhe zinxhiri i furnizimit",
+    "panelCatCommodityEcon": "Ekonomi dhe tregti",
+    "panelCatHappyNews": "Lajme të mira",
+    "panelCatHappyPlanet": "Planeti dhe dhurimet"
+  },
+  "panels": {
+    "liveNews": "Lajme drejtpërdrejt",
+    "markets": "Tregjet",
+    "marketImplications": "Implikimet e tregut sipas AI",
+    "map": "Situata globale",
+    "techHubs": "Qendra të nxehta teknologjike",
+    "status": "Gjendja e sistemit",
+    "insights": "Vëzhgime nga AI",
+    "strategicPosture": "Qëndrimi strategjik sipas AI",
+    "cii": "Paqëndrueshmëria e vendeve",
+    "strategicRisk": "Pasqyra e rrezikut strategjik",
+    "intel": "Rrjedha e inteligjencës",
+    "gdeltIntel": "Inteligjencë drejtpërdrejt",
+    "cascade": "Kaskada e infrastrukturës",
+    "politics": "Lajme botërore",
+    "us": "Shtetet e Bashkuara",
+    "europe": "Evropa",
+    "middleeast": "Lindja e Mesme",
+    "africa": "Afrika",
+    "latam": "Amerika Latine",
+    "asia": "Azia–Paqësor",
+    "energy": "Energjia dhe burimet",
+    "energyComplex": "Kompleksi energjetik",
+    "oilInventories": "Rezervat e naftës",
+    "energyCrisis": "Gjurmuesi i krizës energjetike",
+    "goldIntelligence": "Inteligjenca e arit",
+    "gov": "Qeveria",
+    "thinktanks": "Institute kërkimore",
+    "science": "Shkenca",
+    "polymarket": "Parashikime",
+    "commodities": "Metale dhe lëndë të para",
+    "economic": "Stresi makroekonomik",
+    "tradePolicy": "Politika tregtare",
+    "supplyChain": "Zinxhiri i furnizimit",
+    "finance": "Financiar",
+    "tech": "Teknologji",
+    "crypto": "Kripto",
+    "heatmap": "Harta e nxehtësisë sipas sektorëve",
+    "ai": "AI dhe mësimi i makinës",
+    "layoffs": "Gjurmuesi i shkurtimeve të punës",
+    "monitors": "Monitorimet e mia",
+    "satelliteFires": "Zjarret",
+    "macroSignals": "Kushtet e tregut të Bitcoin",
+    "etfFlows": "Rrjedhat e fondeve të Bitcoin",
+    "stablecoins": "Stablecoin-et",
+    "deduction": "Deduktimi i situatës",
+    "mediaPerspective": "Perspektiva mediatike",
+    "wsbTickerScanner": "Skaneri i simboleve WallStreetBets",
+    "ucdpEvents": "Ngjarje të konfliktit të armatosur",
+    "giving": "Dhurimet globale",
+    "displacement": "Refugjatët dhe zhvendosja",
+    "climate": "Anomalitë klimatike",
+    "populationExposure": "Ekspozimi i popullsisë",
+    "securityAdvisories": "Këshilla sigurie",
+    "orefSirens": "Sirenat në Izrael",
+    "ukraineSirens": "Sirenat në Ukrainë",
+    "telegramIntel": "Inteligjencë nga Telegram",
+    "xIntel": "Llogari lajmesh në X",
+    "startups": "Startup-e dhe kapital sipërmarrjeje",
+    "vcblogs": "Mendime dhe ese mbi kapitalin sipërmarrës",
+    "regionalStartups": "Lajme globale për startup-et",
+    "unicorns": "Gjurmuesi i unicorn-eve",
+    "accelerators": "Përshpejtues dhe Demo Days",
+    "security": "Siguria kibernetike",
+    "policy": "Politika dhe rregullimi i AI",
+    "regulation": "Paneli i rregullimit të AI",
+    "finRegulation": "Rregullimi financiar",
+    "hardware": "Gjysmëpërçuesit dhe hardueri",
+    "cloud": "Cloud dhe infrastruktura",
+    "dev": "Komuniteti i zhvilluesve",
+    "github": "Trendet në GitHub",
+    "ipo": "Listime publike dhe bashkime kompanish shell",
+    "funding": "Financim dhe kapital sipërmarrjeje",
+    "producthunt": "Product Hunt",
+    "events": "Ngjarje teknologjike",
+    "serviceStatus": "Gjendja e shërbimeve",
+    "internetDisruptions": "Ndërprerjet e internetit",
+    "internetDisruptionsTabs": {
+      "outages": "Ndërprerje",
+      "ddos": "DDoS",
+      "anomalies": "Anomali"
+    },
+    "techReadiness": "Indeksi i gatishmërisë teknologjike",
+    "gccInvestments": "Investimet e Këshillit të Bashkëpunimit të Gjirit",
+    "geoHubs": "Qendrat gjeopolitike",
+    "liveWebcams": "Kamera të drejtpërdrejta",
+    "windyWebcams": "Kamera drejtpërdrejt Windy",
+    "gulfEconomies": "Ekonomitë e Gjirit",
+    "groceryBasket": "Indeksi i shportës ushqimore",
+    "groceryItem": "Artikulli",
+    "bigmac": "Indeksi real Big Mac",
+    "fx": "Kurset e këmbimit valutor",
+    "bigmacDesc": "Çmimet e Big Mac në vendet e Lindjes së Mesme (Indeksi Big Mac)",
+    "bigmacWow": "Javë pas jave",
+    "bigmacCountry": "Vendi",
+    "faoFoodPriceIndex": "Çmimet e ushqimeve",
+    "fuelPrices": "Çmimet e karburanteve",
+    "fuelPricesDesc": "Çmimet me pakicë të benzinës dhe naftës në mbi 30 vende të botës",
+    "fuelPricesCountry": "Vendi",
+    "fuelPricesGasoline": "Benzinë",
+    "fuelPricesDiesel": "Naftë",
+    "fuelPricesSource": "Burimi",
+    "groceryBasketDesc": "Krahasimi i shportës ushqimore në 24 vende të botës",
+    "gulfIndices": "Indekset e Gjirit",
+    "gulfCurrencies": "Monedhat e Gjirit",
+    "gulfOil": "Nafta e Gjirit",
+    "airlineIntel": "✈️ Inteligjenca e aviacionit",
+    "consumerPrices": "Çmimet e konsumit",
+    "fearGreed": "Frika dhe lakmia",
+    "marketBreadth": "Gjerësia e tregut",
+    "climateNews": "Lajme klimatike",
+    "ukmtoIncidents": "Incidente UKMTO",
+    "reservoirLevels": "Nivelet strategjike të ujit",
+    "gridDisruptionClock": "Ora e ndërprerjeve të rrjetit elektrik në shtetet e SHBA-së"
+  },
+  "common": {
+    "dismiss": "Mbyll",
+    "loading": "Duke u ngarkuar...",
+    "error": "Gabim",
+    "noData": "Nuk ka të dhëna",
+    "noDataAvailable": "Nuk ka të dhëna",
+    "retrying": "Duke provuar përsëri...",
+    "failedToLoad": "Përkohësisht i padisponueshëm — duke provuar përsëri",
+    "noDataShort": "Pa të dhëna",
+    "upstreamUnavailable": "API-ja burimore nuk është e disponueshme — do të provohet automatikisht",
+    "loadingUcdpEvents": "Duke ngarkuar ngjarjet e konfliktit të armatosur",
+    "loadingStablecoins": "Duke ngarkuar stablecoin-et...",
+    "scanningThermalData": "Duke skanuar të dhënat termike",
+    "calculatingExposure": "Duke llogaritur ekspozimin",
+    "computingSignals": "Duke llogaritur sinjalet...",
+    "loadingEtfData": "Duke ngarkuar të dhënat e fondeve të tregtueshme (ETF)...",
+    "loadingGiving": "Duke ngarkuar të dhënat e dhurimeve globale",
+    "loadingDisplacement": "Duke ngarkuar të dhënat e zhvendosjes",
+    "loadingClimateData": "Duke ngarkuar të dhënat klimatike",
+    "failedTechReadiness": "Të dhënat e gatishmërisë teknologjike janë përkohësisht të padisponueshme",
+    "failedRiskOverview": "Pasqyra e rrezikut është përkohësisht e padisponueshme",
+    "failedPredictions": "Parashikimet janë përkohësisht të padisponueshme",
+    "failedCII": "Të dhënat e Indeksit të Paqëndrueshmërisë së Vendeve janë përkohësisht të padisponueshme",
+    "failedDependencyGraph": "Grafi i varësive është përkohësisht i padisponueshëm",
+    "failedIntelFeed": "Rrjedha e inteligjencës është përkohësisht e padisponueshme",
+    "failedMarketData": "Të dhënat e tregut janë përkohësisht të padisponueshme",
+    "failedSectorData": "Të dhënat e sektorëve janë përkohësisht të padisponueshme",
+    "failedCommodities": "Të dhënat e mallrave janë përkohësisht të padisponueshme",
+    "failedCryptoData": "Të dhënat kripto janë përkohësisht të padisponueshme",
+    "rateLimitedMarket": "Të dhënat e tregut janë përkohësisht të padisponueshme (kufizim shpejtësie) — provohet së shpejti",
+    "noNewsAvailable": "Nuk ka lajme",
+    "noActiveTechHubs": "Nuk ka qendra aktive teknologjike",
+    "noActiveGeoHubs": "Nuk ka qendra aktive gjeopolitike",
+    "allSourcesDisabled": "Të gjitha burimet janë çaktivizuar",
+    "allIntelSourcesDisabled": "Të gjitha burimet e inteligjencës janë çaktivizuar",
+    "noEventsInCategory": "Nuk ka ngjarje në këtë kategori",
+    "exportCsv": "Eksporto CSV",
+    "exportJson": "Eksporto JSON",
+    "exportData": "Eksporto të dhënat",
+    "selectAll": "Zgjidh të gjitha",
+    "selectNone": "Mos zgjidh asnjë",
+    "unrest": "Trazira",
+    "conflict": "Konflikt",
+    "security": "Aktivitet ushtarak",
+    "information": "Informacion",
+    "shareStory": "Ndaj historinë",
+    "exportPdf": "Eksporto PDF",
+    "new": "E RE",
+    "live": "DREJTPËRDREJT",
+    "cached": "I RUAJTUR",
+    "unavailable": "JO I DISPONUESHËM",
+    "close": "Mbyll",
+    "cancel": "Anulo",
+    "currentVariant": "(aktuale)",
+    "retry": "Provo përsëri",
+    "refresh": "Rifresko",
+    "all": "Të gjitha"
+  },
+  "connectivity": {
+    "offlineCached": "Jashtë linje — po shfaqen të dhënat e ruajtura nga {{freshness}}.",
+    "offlineUnavailable": "Jashtë linje — të dhënat drejtpërdrejt nuk janë të disponueshme aktualisht.",
+    "cachedFallback": "Të dhënat drejtpërdrejt nuk janë të disponueshme — po shfaqen të dhënat e ruajtura nga {{freshness}}."
+  },
+  "premium": {
+    "pro": "PRO",
+    "lockedDesc": "Kërkon çelës licence World Monitor",
+    "signInToUnlock": "Hyr për të zhbllokuar funksionet premium",
+    "signIn": "Hyr për të zhbllokuar",
+    "upgradeDesc": "Kalo në Pro për qasje të plotë në analitikën premium",
+    "upgradeToPro": "Kalo në Pro",
+    "features": {
+      "orefSirens1": "Sinjalizime në kohë reale për raketa dhe predha në Izrael",
+      "orefSirens2": "Harta e zonave të sirenave me klasifikim të kërcënimit",
+      "ukraineSirens1": "Sinjalizime në kohë reale të alarmeve ajrore për çdo oblast në Ukrainë",
+      "ukraineSirens2": "Burim i Kievit me orën verore dhe mbrojtje ndaj të dhënave të vjetruara ose të ngrira nga burimi",
+      "xIntel1": "Llogari lajmesh të përzgjedhura në X",
+      "xIntel2": "Postime të freskëta nga API dhe lidhje të përhershme"
+    }
+  },
+  "auth": {
+    "signIn": "Hyr",
+    "createAccount": "Krijo llogari",
+    "freeReason": "Falas: ruaj paraqitjen dhe sinjalizimet",
+    "settings": "Cilësimet",
+    "planBilling": "Plani dhe faturimi"
+  },
+  "mcp": {
+    "connectPanel": "Lidh MCP",
+    "modalTitle": "Lidh serverin MCP",
+    "serverUrl": "URL e serverit",
+    "authHeader": "Titulli i autentikimit",
+    "optional": "opsionale",
+    "apiKey": "Çelësi API",
+    "apiKeyPlaceholder": "Ngjit çelësin tënd API",
+    "useCustomHeaders": "Të avancuara: përdor tituj të personalizuar ↓",
+    "useApiKey": "← Përdor çelësin API",
+    "connectBtn": "Lidhu dhe listo mjetet",
+    "connecting": "Duke u lidhur...",
+    "foundTools": "U gjetën {{count}} mjete",
+    "connectFailed": "Lidhja dështoi",
+    "selectTool": "Zgjidh një mjet",
+    "toolArgs": "Argumentet (JSON)",
+    "panelTitle": "Titulli i panelit",
+    "panelTitlePlaceholder": "Paneli im MCP",
+    "refreshEvery": "Rifresko çdo",
+    "seconds": "sekonda",
+    "addPanel": "Shto panel",
+    "configure": "Konfiguro MCP",
+    "refreshNow": "Rifresko tani",
+    "invalidJson": "JSON i pavlefshëm",
+    "confirmDelete": "Të hiqet ky panel MCP?",
+    "quickConnect": "Lidhje e shpejtë",
+    "or": "ose fut një server të personalizuar",
+    "generatingVisualization": "Duke ndërtuar vizualizimin...",
+    "visualizationFailed": "Vizualizimi dështoi"
+  },
+  "widgets": {
+    "confirmDelete": "Të hiqet përgjithmonë ky widget?",
+    "chatTitle": "Ndërtuesi i widget-eve",
+    "modifyTitle": "Ndrysho widget-in",
+    "inputPlaceholder": "Përshkruaj widget-in tënd...",
+    "addToDashboard": "Shto në panelin kryesor",
+    "applyChanges": "Zbato ndryshimet",
+    "send": "Dërgo",
+    "modifyWithAi": "Ndrysho widget-in me AI",
+    "ready": "Widget-i gati: {{title}}",
+    "fetching": "Duke marrë {{target}}...",
+    "requestTimedOut": "Kërkesa skadoi. Provo përsëri.",
+    "serverError": "Gabim serveri: {{status}}",
+    "unknownError": "Gabim i panjohur",
+    "generatedWidget": "Widget-i i gjeneruar: {{title}}",
+    "saveFailed": "Widget-i nuk mund të ruhej. Provo përsëri.",
+    "checkingConnection": "Po kontrollohet qasja te widget-i…",
+    "preflightConnected": "U lidh me agjentin e widget-eve",
+    "preflightInvalidKey": "Çelësi i widget-it u refuzua. Përditëso wm-widget-key dhe ringarko.",
+    "preflightUnavailable": "Agjenti i widget-eve është përkohësisht i padisponueshëm.",
+    "preflightAiUnavailable": "Backend-i i AI nuk është i disponueshëm. Provo më vonë.",
+    "readyToGenerate": "Gati për gjenerim. Zgjidh një shembull ose përshkruaj widget-in tënd.",
+    "readyToApply": "Pamja paraprake për {{title}} është gati. Rishikoje, pastaj shtoje në panelin kryesor.",
+    "modifyHint": "Po shihet widget-i aktual. Dërgo një kërkesë ndryshimi për ta rishikuar.",
+    "generating": "Duke gjeneruar…",
+    "examplesTitle": "Ide për kërkesa",
+    "previewTitle": "Pamje paraprake drejtpërdrejt",
+    "phaseChecking": "Po kontrollohet",
+    "phaseReadyToPrompt": "Gati",
+    "phaseFetching": "Po merret",
+    "phaseComposing": "Po përpilohet",
+    "phaseComplete": "Gati",
+    "phaseError": "Gabim",
+    "previewCheckingHeading": "Po lidhet ndërtuesi i widget-eve",
+    "previewReadyHeading": "Përshkruaj widget-in që dëshiron",
+    "previewFetchingHeading": "Po merren të dhënat drejtpërdrejt nga WorldMonitor",
+    "previewComposingHeading": "Po përpilohet paraqitja e widget-it",
+    "previewErrorHeading": "Pamja paraprake kërkon vëmendje",
+    "previewCheckingCopy": "Po vërtetojmë çelësin e widget-it dhe disponueshmërinë e backend-it para se të aktivizohet gjenerimi.",
+    "previewReadyCopy": "Përdor një shembull kërkese ose përshkruaj saktësisht pamjen drejtpërdrejt që dëshiron. Pamja paraprake përditësohet këtu para se ta ruash.",
+    "previewFetchingCopy": "Agjenti po thërret pikat e miratuara të WorldMonitor dhe po e formëson setin e të dhënave për widget-in.",
+    "previewComposingCopy": "Pamja paraprake po vizatohet me të dhënat më të reja drejtpërdrejt dhe stilin e panelit.",
+    "previewErrorCopy": "Zgjidhe problemin, pastaj provo përsëri. Widget-et ekzistuese nuk preken.",
+    "createInteractive": "Krijo widget interaktiv",
+    "proBadge": "PRO",
+    "preflightProUnavailable": "Agjenti PRO i widget-eve nuk është i disponueshëm. Kontrollo PRO_WIDGET_KEY në server.",
+    "preflightInvalidProKey": "Çelësi PRO u refuzua. Përditëso wm-pro-key dhe ringarko.",
+    "preflightProSubscriptionRequired": "Kërkohet abonim Pro. Nëse sapo e keni përmirësuar, rifreskoni faqen; përndryshe kontaktoni mbështetjen.",
+    "preflightProRequired": "Kërkohet abonim Pro për të përdorur Ndërtuesin e widget-eve. Përmirëso për ta zhbllokuar.",
+    "examples": {
+      "oilGold": "Më trego çmimin e naftës bruto të sotme krahasuar me arin",
+      "cryptoMovers": "Krijo një widget për lëvizësit kryesorë të kriptos në 24 orët e fundit",
+      "flightDelays": "Përmblidh vonesat më të këqija ndërkombëtare të fluturimeve tani",
+      "conflictHotspots": "Vizato në hartë pikat e nxehta të fundit të konfliktit sipas UCDP me etiketa të shkurtra"
+    },
+    "proExamples": {
+      "interactiveChart": "Grafik interaktiv Chart.js që krahason çmimet e naftës dhe arit",
+      "sortableTable": "Tabelë e renditshme e çmimeve të kriptos me filtër kërkimi",
+      "animatedCounters": "Numërues të animuar për treguesit kryesorë ekonomikë",
+      "tabbedComparison": "Krahasim me skeda i ngjarjeve të konfliktit sipas rajonit"
+    }
+  },
+  "countryBrief": {
+    "levels": {
+      "critical": "Kritik",
+      "high": "I lartë",
+      "elevated": "I ngritur",
+      "moderate": "Mesatar",
+      "normal": "Normal",
+      "low": "I ulët"
+    },
+    "trends": {
+      "rising": "Në rritje",
+      "falling": "Në rënie",
+      "stable": "Stabil"
+    },
+    "intelMemory": {
+      "title": "Memoria historike e inteligjencës"
+    },
+    "demographicsCapability": {
+      "title": "Demografia dhe fuqia punëtore"
+    },
+    "fiveFactorScorecard": {
+      "title": "Fleta e rezistencës me pesë faktorë"
+    },
+    "defenseIndustrial": {
+      "title": "Baza industriale e mbrojtjes",
+      "expenditure": "Shpenzimet ushtarake",
+      "personnel": "Personeli",
+      "armsImports": "Importet e armëve",
+      "concentration": "Indeksi i përqendrimit të furnizuesve",
+      "coverage": "Mbulimi i hartëzuar",
+      "suppliers": "Furnizuesit e armëve ({{start}}–{{end}})",
+      "supplierRetained": "Të dhënat e furnizuesve janë ruajtur nga rifreskimi i fundit i suksesshëm i importuesit.",
+      "source": "Burimet: Banka Botërore dhe Baza e të dhënave të transfertave të armëve të SIPRI. Treguesi i vëllimit të transfertave mat transfertat relative të armëve, jo vlerën financiare.",
+      "sourceWorldBank": "Burimi: Banka Botërore.",
+      "unavailable": "Nuk ka"
+    },
+    "fallback": {
+      "instabilityIndex": "**Indeksi i paqëndrueshmërisë: {{score}}/100** ({{level}}, {{trend}})",
+      "protestsDetected": "Protesta aktive: {{count}}",
+      "aircraftTracked": "Avionë ushtarakë të gjurmuar: {{count}}",
+      "vesselsTracked": "Anije ushtarake të gjurmuara: {{count}}",
+      "internetOutages": "Ndërprerje të internetit: {{count}}",
+      "recentEarthquakes": "Tërmete të fundit: {{count}}",
+      "stockIndex": "Indeksi i bursës: {{value}}",
+      "activeStrikes": "Sulme dhe ndërprerje: {{count}}"
+    },
+    "china": {
+      "title": "Pasqyra e Kinës",
+      "description": "Disponueshmëria aktuale makro, e tregut, e tregtisë, e energjisë dhe operacionale nga kontratat ekzistuese të të dhënave publike.",
+      "policyEvents": "Politika dhe zbatimi",
+      "energy": "Energjia",
+      "availability": "Rreziqet dhe aviacioni",
+      "observed": "Në datën:",
+      "published": "Botuar:",
+      "effective": "Në fuqi:",
+      "sectors": "Sektorët:",
+      "entities": "Subjektet:",
+      "translation": "Përkthimi:",
+      "source": "Burimi:",
+      "imfGrowth": "Parashikimi i rritjes nga Fondi Monetar Ndërkombëtar",
+      "creditGdp": "Krediti në raport me prodhimin ekonomik",
+      "strategicTrade": "Ekspozimi i tregtisë strategjike",
+      "crudeImports": "Importet e naftës bruto",
+      "gasDemand": "Kërkesa për gaz",
+      "energyMix": "Përbërja e energjisë elektrike",
+      "coal": "qymyr",
+      "noMajorDisruptions": "Nuk raportohen ndërprerje të mëdha",
+      "activeDisruptions_one": "{{count}} ndërprerje aktive",
+      "activeDisruptions_other": "{{count}} ndërprerje aktive",
+      "activeSignals_one": "{{count}} sinjal aktiv",
+      "activeSignals_other": "{{count}} sinjale aktive",
+      "aviationSource": "Monitorimi i aviacionit",
+      "hazardSource": "Sinjalet e inteligjencës së vendit",
+      "marketSource": "Indeksi i tregut të vendit",
+      "ccfiSource": "Bursa e Transportit Detar të Shangait",
+      "comtradeSource": "Raportuesi 156 i UN Comtrade",
+      "sourceUnavailable": "Burimi nuk është i disponueshëm",
+      "policyUnavailable": "Nuk është i disponueshëm",
+      "policyPartial": "I degraduar: {{count}}",
+      "status": {
+        "loading": "Duke u ngarkuar",
+        "available": "I disponueshëm",
+        "partial": "I pjesshëm",
+        "stale": "I vjetruar",
+        "unavailable": "Nuk është i disponueshëm"
+      }
+    }
+  },
+  "contextMenu": {
+    "openCountryBrief": "Hap përmbledhjen e vendit",
+    "copyCoordinates": "Kopjo koordinatat",
+    "satellitePasses": "Kalime satelitësh këtu"
+  },
+  "components": {
+    "breakingNews": {
+      "critical": "KRITIK",
+      "high": "I LARTË",
+      "dismiss": "Mbyll",
+      "alertsRegion": "Sinjalizime për lajme të rëndësishme",
+      "viewPanel": "Shiko panelin përkatës"
+    },
+    "deckgl": {
+      "tooltip": {
+        "sinceDate": "që nga {{date}}"
+      },
+      "views": {
+        "global": "Global",
+        "americas": "Amerikat",
+        "mena": "Lindja e Mesme dhe Afrika Veriore",
+        "europe": "Evropa",
+        "asia": "Azia",
+        "latam": "Amerika Latine",
+        "africa": "Afrika",
+        "oceania": "Oqeania"
+      },
+      "layerHelp": {
+        "title": "Udhëzuesi i shtresave të hartës"
+      },
+      "legend": {
+        "title": "LEGJENDA"
+      }
+    },
+    "map": {
+      "hideMap": "Fshih hartën",
+      "showMap": "Shfaq hartën",
+      "clearTrails": "Pastro gjurmët",
+      "locate": "Shfaq vendndodhjen time"
+    },
+    "panel": {
+      "addPanel": "Shto panel",
+      "addPanelsMore": "Shto panele (edhe {{count}})",
+      "closePanel": "Mbyll panelin",
+      "collapsePanel": "Palos panelin",
+      "dragToResize": "Zvarrit për ta ndryshuar madhësinë (kliko dy herë për rivendosje)",
+      "expandPanel": "Zgjero panelin",
+      "openSettings": "Hap cilësimet",
+      "showMethodologyInfo": "Shfaq informacionin e metodologjisë"
+    },
+    "proBanner": {
+      "badge": "PRO",
+      "headline": "Përmbledhje ditore nga AI me email ose Slack",
+      "tagline": "plus WM Analyst, rregulla sinjalizimi dhe MCP për Claude",
+      "cta": "Kalo në Pro →",
+      "dismiss": "Mbyll",
+      "promoBadge": "Black Friday i zgjatur",
+      "promoHeadline": "{{savings}}% zbritje në Pro për vitin e parë",
+      "promoTagline": "{{perMonth}} në muaj në vend të {{monthly}}, faturim vjetor. Anuloje kur të duash. Mbaron më {{date}}.",
+      "promoHeadlineYearlyOnly": "{{percent}}% zbritje në Pro Vjetor për vitin e parë",
+      "promoTaglineYearlyOnly": "Anuloje kur të duash. Mbaron më {{date}}.",
+      "promoCta": "Merr ofertën"
+    },
+    "settings": {
+      "exportSettings": "Eksporto cilësimet",
+      "importSettings": "Importo cilësimet",
+      "importSuccess": "U importuan {{count}} cilësime",
+      "importFailed": "Importimi i cilësimeve dështoi"
+    },
+    "aiTokens": {
+      "infoTooltip": "<strong>Tokenët AI</strong> Çmimet dhe performanca 24 orë/7 ditë e tokenëve të sektorit të AI dhe mësimit të makinës — rrjete llogaritëse, infrastrukturë e decentralizuar AI dhe protokolle të dhënash."
+    },
+    "airlineIntel": {
+      "infoTooltip": "<strong>Inteligjenca e aviacionit</strong> Të dhëna operacionale të linjave ajrore në kohë reale: pezullime itineraresh, mbyllje të hapësirës ajrore, këshilla të operatorëve dhe devijime emergjente. Burimi: NOTAM-et e autoriteteve të aviacionit dhe buletinet e operatorëve."
+    },
+    "altTokens": {
+      "infoTooltip": "<strong>Tokenët alternativë</strong> Çmimet dhe performanca 24 orë/7 ditë e tokenëve kripto alternativë dhe në zhvillim, jashtë nivelit të kapitalizimeve të mëdha."
+    },
+    "bigmac": {
+      "infoTooltip": "<strong>Indeksi real Big Mac</strong> Indeksi Big Mac i The Economist mat barazinë e fuqisë blerëse duke krahasuar çmimet e hamburgerëve të McDonald's mes vendeve. Përditësohet kur publikohen të dhëna të reja (tremujor/vjetor)."
+    },
+    "fx": {
+      "infoTooltip": "<strong>Kurset e monedhave</strong> Stresi rendit 45 monedha sipas rënies së tyre më të madhe në 24 muaj, me ndryshimin 12-mujor. Kurset spot përdorin baza të veçanta dollari amerikan dhe euroje. Kurset e rublës ruse janë rubla për njësi. Burimet përfshijnë Yahoo Finance, Bankën Qendrore Evropiane dhe Bankën e Rusisë."
+    },
+    "cascade": {
+      "infoTooltip": "<strong>Analiza e kaskadës</strong> Modelon varësitë e infrastrukturës:<ul><li>Kabllo nënujore, tubacione, porte, pika të ngushta</li><li>Zgjidh infrastrukturën për të simuluar dështimin</li><li>Tregon vendet e prekura dhe humbjen e kapacitetit</li><li>Identifikon itinerare rezervë</li></ul>Të dhëna nga TeleGeography dhe burime të industrisë."
+    },
+    "centralBankWatch": {
+      "infoTooltip": "<strong>Vëzhgimi i bankave qendrore</strong> Deklaratat, vendimet mbi normat dhe komunikimet më të fundit nga Rezerva Federale, Banka Qendrore Evropiane, Banka e Anglisë dhe bankat e tjera qendrore kryesore në botë."
+    },
+    "chatAnalyst": {
+      "infoTooltip": "<strong>WM Analyst</strong> Analist AI me kontekst drejtpërdrejt në fushat gjeopolitike, të tregut, ushtarake dhe ekonomike. Mundësohet nga Claude me të dhëna në kohë reale nga burimet aktive të WorldMonitor."
+    },
+    "chokepointStrip": {
+      "infoTooltip": "Gjendja drejtpërdrejt e shtatë pikave të ngushta globale të transportit të naftës dhe gazit. Vlerësimet e rrjedhës kalibrohen nga kapaciteti i mbartjes së anijeve të Portwatch plus vëzhgimet e gjurmimit të anijeve. Shih /docs/methodology/chokepoints për metodologjinë.",
+      "title": "Gjendja e pikave të ngushta"
+    },
+    "cii": {
+      "infoTooltip": "<strong>Metodologjia</strong><ul><li><strong>U</strong>nrest (Trazira): çrregullime civile dhe protesta</li><li><strong>C</strong>onflict (Konflikti): intensiteti i konfliktit të armatosur</li><li><strong>S</strong>ecurity (Siguria): fluturime/anije ushtarake mbi territor</li><li><strong>I</strong>nformation (Informacioni): shpejtësia e lajmeve dhe korrelacioni i pikave fokale</li><li>Rritje për afërsinë me pika të nxehta (vende strategjike)</li></ul><em>Vlerat U:C:S:I tregojnë pikët e përbërësve.</em> Zbulimi i pikave fokale korrelon entitetet e lajmeve me sinjalet e hartës për pikëzim më të saktë."
+    },
+    "climate": {
+      "infoTooltip": "<strong>Monitori i anomalive klimatike</strong> Anomalitë 7-ditore të temperaturës dhe reshjeve krahasuar me normat mujore 1991–2020. Të dhëna nga Open-Meteo (rianaliza ERA5).<ul><li><strong>Ekstreme</strong>: anomali >5°C ose >12mm/ditë</li><li><strong>Mesatare</strong>: anomali >3°C ose >6mm/ditë</li></ul>Gjurmon zonat e ndjeshme klimatike për largime të vazhdueshme nga vlerat bazë të WMO."
+    },
+    "climateNews": {
+      "infoTooltip": "<strong>Lajme klimatike</strong> Inteligjenca më e fundit mbi mjedisin dhe klimën nga Carbon Brief, UNEP, NASA, The Guardian dhe burime të tjera autoritative. Përditësohet çdo 30 minuta."
+    },
+    "commodities": {
+      "infoTooltip": "<strong>Mallrat</strong> Shiriti i mallrave të tregtueshme jo-energjetike, i përqendruar te metalet dhe lëndët e para. Çmimet e energjisë ndodhen te Kompleksi energjetik; treguesit e stresit makro te Stresi makroekonomik."
+    },
+    "conservationWins": {
+      "infoTooltip": "<strong>Suksese të ruajtjes</strong> Lajme pozitive mbi ruajtjen: rikuperim popullatash llojesh, arritje në restaurimin e habitateve dhe përpjekje për de-zhdukje. Burimet: IUCN, WWF dhe botime kërkimore të ruajtjes."
+    },
+    "consumerPrices": {
+      "infoTooltip": "<strong>Çmimet e konsumit</strong> Shporta ushqimore drejtpërdrejt, ndryshimet javore, trendet sipas kategorisë, lëvizësit e çmimeve dhe dallimet mes shitësve. Pamja botërore përdor inflacionin vjetor nga Perspektiva Ekonomike Botërore e Fondit Monetar Ndërkombëtar."
+    },
+    "cotPositioning": {
+      "infoTooltip": "<strong>Pozicionimi në kontratat e ardhshme</strong> Pozicionet neto javore të tregtarëve komercialë, spekulatorëve të mëdhenj dhe tregtarëve të vegjël në kontratat e ardhshme të mallrave dhe financiare. Burimi është raporti Commitments of Traders i Komisionit të Tregtimit të Kontratave të Ardhshme të Mallrave, i publikuar të premteve."
+    },
+    "counters": {
+      "infoTooltip": "<strong>Numëruesit drejtpërdrejt</strong> Numërues të ekstrapoluar në kohë reale për tregues globalë: shpenzime ushtarake, fatkeqësi natyrore, barra e sëmundjeve dhe të tjera. Shifrat janë vlerësime statistikore bazuar në shpejtësitë vjetore të të dhënave."
+    },
+    "crypto": {
+      "infoTooltip": "<strong>Kripto</strong> Çmime drejtpërdrejt, ndryshime 24 orëshe dhe volum për kriptomonedhat kryesore. Të dhënat vijnë nga CoinGecko."
+    },
+    "dailyMarketBrief": {
+      "infoTooltip": "<strong>Përmbledhja ditore e tregut</strong> Përmbledhje ditore e gjeneruar nga AI për kushtet globale të tregut, trendet kryesore makro dhe sinjalet sipas sektorit — rifreskohet çdo ditë tregtimi."
+    },
+    "defensePatents": {
+      "infoTooltip": "Patentat javore mbrojtëse dhe me përdorim të dyfishtë nga Raytheon, Lockheed, Huawei, DARPA dhe organizata të tjera strategjike. Kategoritë: H04B (komunikim), H01L (gjysmëpërçues), F42B (municion), G06N (AI), C12N (biotek). Burimi: Portali i të Dhënave të Hapura USPTO.",
+      "title": "Sinjale kërkimi dhe zhvillimi"
+    },
+    "defiTokens": {
+      "infoTooltip": "<strong>Tokenët DeFi</strong> Çmimet dhe performanca 24 orë/7 ditë e tokenëve kryesorë të protokolleve të financës së decentralizuar — DEX-e, platforma huadhënieje dhe protokolle rendimenti."
+    },
+    "disasterCorrelation": {
+      "infoTooltip": "<strong>Kaskada e fatkeqësive</strong> Zbulon sinjale që konvergjojnë të fatkeqësive natyrore dhe infrastrukturës:<ul><li>Korrelon tërmetet, zjarret, përmbytjet dhe ekstremet e motit</li><li>Gjurmon efektet zinxhir në infrastrukturë dhe zinxhirët e furnizimit</li><li>Nxjerr në pah rajonet me rrezik të shtuar fatkeqësish</li></ul>Kliko një kartë për t'u zmadhuar te rajoni i prekur."
+    },
+    "diseaseOutbreaks": {
+      "infoTooltip": "<strong>Shpërthimet e sëmundjeve</strong> Sinjalizime aktive të shpërthimeve nga OBSH, ProMED dhe ministritë e shëndetësisë. Gjurmon shpërthimet e konfirmuara, rajonet e prekura, numrin e rasteve dhe nivelet e kërcënimit. Përditësohet me raportet e reja.",
+      "methodologyNote": "Nivelet Alarm / Paralajmërim / Vëzhgim vijnë nga një klasifikues editorial fjalëkyçesh — shih /docs/methodology/disease-alert-level për tabelën e fjalëkyçeve dhe kufizimet.",
+      "title": "Shpërthimet e sëmundjeve"
+    },
+    "displacement": {
+      "infoTooltip": "<strong>Zhvendosja</strong> Refugjatët, kërkuesit e azilit dhe njerëzit e zhvendosur brenda vendit të tyre. Pamjet e origjinës dhe pritjes tregojnë nga ku dhe ku ikin njerëzit. Shenjat e krizës tregojnë mbi një milion të zhvendosur; shenja e lartë mbi 500,000. Të dhëna vjetore të Agjencisë së OKB-së për Refugjatët, licenca CC BY 4.0."
+    },
+    "earningsCalendar": {
+      "infoTooltip": "<strong>Kalendari i fitimeve</strong> Publikimet e ardhshme dhe të fundit të fitimeve për kompanitë publike kryesore. Tregon vlerësimet e fitimit për aksion kundrejt vlerave reale, të ardhurat dhe klasifikimin si tejkalim/mungesë. Burimi: ofruesit e të dhënave financiare.",
+      "title": "Kalendari i fitimeve"
+    },
+    "economic": {
+      "infoTooltip": "<strong>Stresi makroekonomik</strong> Tregues makro, shpenzime qeveritare dhe të dhëna të bankave qendrore:<ul><li><strong>Treguesit</strong>: VIX, normat, kurba e rendimentit, puna, inflacioni</li><li><strong>Qeveria</strong>: Kontratat e fundit të dhëna nga qeveria amerikane</li><li><strong>Bankat qendrore</strong>: Normat e politikës dhe të dhënat e kursit të këmbimit të Bankës për Shlyerje Ndërkombëtare</li></ul>"
+    },
+    "economicCalendar": {
+      "infoTooltip": "<strong>Kalendari ekonomik</strong> Publikimet e planifikuara makroekonomike: indeksi i çmimeve të konsumit, vendet e punës jobujqësore, produkti i brendshëm bruto, indeksi i menaxherëve të blerjeve dhe vendimet e bankave qendrore. Tregon parashikimin kundrejt realit kundrejt të mëparshmit. Ngjarjet me ndikim të lartë theksohen. Burimi: ofruesit e të dhënave ekonomike."
+    },
+    "economicCorrelation": {
+      "infoTooltip": "<strong>Lufta ekonomike</strong> Zbulon sinjale që konvergjojnë të presionit ekonomik:<ul><li>Sanksione, kufizime tregtare dhe lëvizje monedhash</li><li>Çrregullime mallrash të lidhura me aktorë gjeopolitikë</li><li>Korrelacion ndërfushor mes ngjarjeve ekonomike dhe të sigurisë</li></ul>Kliko një kartë për t'u zmadhuar te rajoni i prekur."
+    },
+    "energyComplex": {
+      "infoTooltip": "<strong>Kompleksi energjetik</strong> Sinjale fizike dhe të tregtueshme të energjisë në një vend:<ul><li><strong>Metrikat e Administratës së Informacionit të Energjisë së SHBA</strong>: WTI, Brent, prodhimi amerikan dhe inventarët</li><li><strong>Shiriti drejtpërdrejt</strong>: Çmime energjie të tregtueshme si nafta bruto dhe gazi natyror</li><li><strong>Qëllimi</strong>: Ndan stresin fizik të energjisë nga panelet më të gjera makro dhe të mallrave</li></ul>",
+      "marketTape": "Kuotime tregu",
+      "futures": "Kontratat e ardhshme",
+      "dailySpot": "Spot ditor",
+      "eiaWeeklySpot": "Spot EIA · mesatare javore",
+      "weekEnding": "Java që mbaron më {{date}}",
+      "unknownPriceDate": "Koha e vëzhgimit nuk është e disponueshme",
+      "unknownQuoteSource": "Burimi i kuotimit nuk është i disponueshëm",
+      "stalePrice": "I vjetruar",
+      "liveTapeSource": "Kuotime tregu"
+    },
+    "escalationCorrelation": {
+      "infoTooltip": "<strong>Monitori i përshkallëzimit</strong> Zbulon sinjale gjeopolitike që konvergjojnë:<ul><li>Korrelon lëvizjet ushtarake, ngjarjet e konfliktit dhe kulmet e lajmeve</li><li>Vlerëson zonat e konvergjencës sipas ashpërsisë (kritike/e lartë/mesatare/e ulët)</li><li>Gjurmon trendet e përshkallëzimit ose qetësimit me kalimin e kohës</li></ul>Kliko një kartë për t'u zmadhuar te rajoni në hartë."
+    },
+    "etfFlows": {
+      "netNeutral": "NETO NEUTRALE",
+      "infoTooltip": "<strong>Rrjedhat e fondeve të Bitcoin</strong> Gjurmon rrjedhat ditore të vlerësuara të fondeve për fondet e tregtueshme spot të Bitcoin në SHBA:<ul><li>Drejtimi dhe madhësia e hyrjes/daljes</li><li>Volumi dhe ndryshimi i çmimit për fond</li><li>Rrjedha neto e përgjithshme në të gjitha fondet e gjurmuara</li></ul>"
+    },
+    "faoFoodPriceIndex": {
+      "infoTooltip": "<strong>Indeksi i çmimeve ushqimore të FAO</strong> Indeksi i çmimeve ushqimore i Organizatës së Ushqimit dhe Bujqësisë së OKB-së gjurmon çmimet ndërkombëtare të eksportit për një shportë mallrash ushqimore (drithëra, qumësht, mish, vajra, sheqer), baza 2014–2016=100. Përditësohet çdo muaj të premten e parë të muajit."
+    },
+    "forecast": {
+      "infoTooltip": "<strong>Parashikimet e AI</strong> Vlerësime probabiliteti të gjeneruara nga AI për ngjarje gjeopolitike dhe ekonomike:<ul><li>Mbulim ndërfushor: konflikt, tregje, zinxhir furnizimi, kibernetikë, politikë</li><li>Çdo parashikim tregon probabilitetin e vlerësuar, nivelin e besimit dhe horizontin kohor</li></ul>Parashikimet përditësohen me sinjale të reja inteligjence. Filtro sipas fushës me skedat sipër."
+    },
+    "fsi": {
+      "infoTooltip": "<strong>Treguesi i stresit financiar</strong> Raporti i WorldMonitor i kreditit me rendiment të lartë ndaj Thesarit afatgjatë, i rregulluar për paqëndrueshmërinë e kapitalit dhe diferencën e rendimentit të lartë: (HYG / TLT) / (VIX × diferenca e rendimentit të lartë / 100). Ky nuk është Indeksi i Stresit Financiar i Fed-it të Kansas City. Vlera 1.5 ose më e lartë është stres i ulët; poshtë 0.3 është stres i lartë.",
+      "title": "Treguesi i stresit financiar"
+    },
+    "fuelPrices": {
+      "infoTooltip": "<strong>Çmimet e karburanteve</strong> Çmimet me pakicë të benzinës dhe naftës në mbi 30 vende, të normalizuara në USD/litër për krahasim. Çmimet merren nga programe zyrtare qeveritare të të dhënave të hapura dhe përditësohen çdo javë. Vendet më të lira dhe më të shtrenjta theksohen. Ndryshimi javë pas jave shfaqet kur ka të dhëna të javës së kaluar."
+    },
+    "gdeltIntel": {
+      "infoTooltip": "<strong>Inteligjenca e lajmeve</strong> Monitorim global i lajmeve në kohë reale:<ul><li>Kategori temash të përzgjedhura (konflikte, kibernetikë etj.)</li><li>Artikuj nga mbi 100 gjuhë të përkthyera</li><li>Përditësohet çdo 15 minuta</li><li>Trend 14-ditor i tonit dhe volumit mediatik për temë</li><li>Trend 14-ditor i tonit dhe volumit mediatik për temë</li></ul>Burimi: Projekti GDELT (gdeltproject.org)"
+    },
+    "geoHubs": {
+      "infoTooltip": "<strong>Qendrat e aktivitetit gjeopolitik</strong><br>Shfaq rajonet me aktivitetin më të madh lajmesh.<br><br><em>Llojet e qendrave:</em><br>• 🏛️ Kryeqytete — kryeqytetet botërore dhe qendrat qeveritare<br>• ⚔️ Zona konflikti — zona me konflikt aktiv<br>• ⚓ Strategjike — pika të ngushta dhe rajone kyçe<br>• 🏢 Organizata — OKB, NATO, IAEA etj.<br><br><em>Nivelet e aktivitetit:</em><br>• <span style=\"color: {{highColor}}\">I lartë</span> — Lajme të rëndësishme ose pikë 70+<br>• <span style=\"color: {{elevatedColor}}\">I ngritur</span> — Pikë 40–69<br>• <span style=\"color: {{lowColor}}\">I ulët</span> — Pikë nën 40<br><br>Kliko një qendër për t'u zmadhuar te vendndodhja e saj."
+    },
+    "giving": {
+      "benchmarkTitle": "Pikat e referimit të dhurimeve globale",
+      "benchmarkInfoTooltip": "<strong>Pikat e referimit të dhurimeve globale</strong> Pretendime të publikuara të platformave dhe institucioneve me periudha burimi dhe statusin e verifikimit. Shifrat e vjetorizuara janë vlerësime, jo aktivitet drejtpërdrejt."
+    },
+    "goldIntelligence": {
+      "infoTooltip": "<strong>Inteligjenca e arit</strong> Çmimet e arit në disa monedha, raportet ar/argjend dhe ar/platin dhe pozicionet në kontratat e ardhshme të fondeve të menaxhuara. Burimet përfshijnë Yahoo Finance dhe Komisionin e Tregtimit të Kontratave të Ardhshme të Mallrave."
+    },
+    "groceryBasket": {
+      "infoTooltip": "<strong>Indeksi i shportës ushqimore</strong> Krahasim global i çmimit të shportës ushqimore në 24 vende — gjurmon inflacionin e mallrave të konsumit përtej indeksit kryesor të çmimeve të konsumit."
+    },
+    "gulfEconomies": {
+      "infoTooltip": "<strong>Ekonomitë e Gjirit</strong> Indekset e bursave të Gjirit, kurset e monedhave dhe çmimet e naftës për ekonomitë e Këshillit të Bashkëpunimit të Gjirit (Arabia Saudite, EAU, Kuvajti, Katari, Bahreini, Omani)."
+    },
+    "heatmap": {
+      "infoTooltip": "<strong>Harta e nxehtësisë sipas sektorëve</strong> Performanca e sektorëve të S&P 500 me një shikim. Intensiteti i ngjyrës pasqyron madhësinë e ndryshimit ditor. Jeshile = fitime, e kuqe = humbje."
+    },
+    "hormuzTracker": {
+      "infoTooltip": "<strong>Gjurmuesi i tregtisë në Hormuz</strong> Indekset ditore të dërgesave të WTO DataLab për ngushticën e Hormuzit: nafta bruto, LNG dhe plehra që dalin nga Gjiri, mallra bujqësore që hyjnë. Sipas volumit, mesatarja janar–mars 2025 = 100, vetëm anije të dukshme me AIS. Grafikët janë ditorë; statusi vjen nga komentet e WTO.",
+      "title": "Gjurmuesi i tregtisë në Hormuz"
+    },
+    "insights": {
+      "infoTooltip": "<strong>Analizë e mundësuar nga AI</strong><br>• <strong>Përmbledhja botërore</strong>: përmbledhje AI (OpenRouter)<br>• <strong>Ndjenja</strong>: analiza e tonit të lajmeve<br>• <strong>Shpejtësia</strong>: histori që lëvizin shpejt<br>• <strong>Pikat fokale</strong>: korrelon entitetet e lajmeve me sinjalet e hartës (ushtarake, protesta, ndërprerje)<br><em>Vetëm desktop • Mundësuar nga Llama 3.3 + zbulimi i pikave fokale</em>"
+    },
+    "intelligenceFindings": {
+      "title": "Gjetjet e inteligjencës"
+    },
+    "internetDisruptions": {
+      "infoTooltip": "<strong>Ndërprerjet e internetit</strong> Ndërprerje interneti, sulme DDoS dhe anomali trafiku në kohë reale nga monitorimi global i rrjetit:<ul><li><strong>Ndërprerje</strong>: raportet e Cloudflare Radar sipas vendit, të krahasuara me matjet e arritshmërisë IODA kur ka të dhëna IODA</li><li><strong>DDoS</strong>: raporte sulmesh volumetrike sipas protokollit dhe vektorit</li><li><strong>Anomali</strong>: modele të pazakonta trafiku nga Cloudflare Radar</li></ul>"
+    },
+    "investments": {
+      "infoTooltip": "Bazë të dhënash e investimeve të huaja direkte të Arabisë Saudite dhe EAU në infrastrukturë kritike globale. Kliko një rresht për të shkuar te investimi në hartë."
+    },
+    "liquidityShifts": {
+      "infoTooltip": "<strong>Zhvendosjet e likuiditetit</strong> Monitor i pozicionimit me likuiditet të lartë dhe zhvendosjeve ditore për naftën, arin, argjendin, kontratat e ardhshme të indekseve të aksioneve dhe aksionet kryesore amerikane. Neto e menaxherëve të aktiveve dhe neto e fondeve me levë nga Commitments of Traders kundrejt ndryshimit ditor të çmimit.",
+      "title": "Zhvendosjet e likuiditetit"
+    },
+    "liveWebcams": {
+      "infoTooltip": "<strong>Kamera drejtpërdrejt</strong> Transmetime drejtpërdrejt nga vende me rëndësi gjeopolitike në mbarë botën: zona konflikti, kryeqytete, pika kalimi kufitar dhe pika strategjike të ngushta. Transmetimet vijnë nga YouTube dhe rrjete publike."
+    },
+    "macroSignals": {
+      "infoTooltip": "<strong>Kushtet e tregut të Bitcoin</strong> Paneli i sinjaleve të përbëra për pozicionimin e Bitcoin dhe oreksin ndaj rrezikut:<ul><li><strong>Likuiditeti</strong>: përafrim i likuiditetit neto të Fed</li><li><strong>Rrjedha</strong>: kthimet 5-ditore BTC kundrejt QQQ</li><li><strong>Regjimi</strong>: rotacioni QQQ kundrejt XLP (rrezik i ulët/i lartë)</li><li><strong>Trendi i BTC</strong>: çmimi kundrejt SMA50/200, shumëzuesi Mayer</li><li><strong>Shpejtësia e hash-it</strong>: ndryshimi 30-ditor i hash-it të rrjetit</li><li><strong>Frika dhe lakmia</strong>: indeksi i ndjenjës së tregut</li></ul>Ky panel është për regjimin dhe pozicionimin, jo për të dhëna të gjera makro."
+    },
+    "macroTiles": {
+      "infoTooltip": "<strong>Treguesit makro</strong> Tregues çmimesh, aktiviteti, politike dhe monedhash për SHBA-në, zonën e euros dhe Kinën. Kina kërkon mbulim aktual. Çdo pllakë tregon burimin dhe datën e vëzhgimit."
+    },
+    "marketImplications": {
+      "infoTooltip": "<strong>Implikimet e tregut sipas AI</strong> Sinjale tregtimi të gjeneruara nga LLM nga gjendja drejtpërdrejt gjeopolitike, e mallrave dhe makro pas çdo cikli parashikimi.<ul><li><strong>Drejtimi</strong>: LONG / SHORT / HEDGE</li><li><strong>Afati</strong>: horizont 1J, 2J, 1M ose 3M</li><li><strong>Nxitësi</strong>: katalizatori kryesor pas sinjalit</li><li><strong>Rreziku</strong>: rezerva ose kushti i pavlefshmërisë</li></ul><em>Vetëm për qëllime informimi. Nuk është këshillë investimi.</em>",
+      "title": "Implikimet e tregut sipas AI"
+    },
+    "markets": {
+      "infoTooltip": "<strong>Tregjet</strong> Indekse aksionesh, aksione dhe çmime kriptosh me vonesë ose të paracaktuara. Personalizo listën tënde të vëzhgimit me butonin Lista e vëzhgimit. Sparkline-et tregojnë trendin e fundit të çmimit.",
+      "chart": {
+        "title": "Grafiku i çmimit {{symbol}}",
+        "close": "Mbyll grafikun"
+      }
+    },
+    "militaryCorrelation": {
+      "infoTooltip": "<strong>Qëndrimi i forcave</strong> Korrelon aktivitetin ushtarak me kontekstin gjeopolitik:<ul><li>Përqendrime avionësh ushtarakë dhe anijesh detare sipas rajonit</li><li>Kryqëzon me zonat aktive të konfliktit dhe kulmet e lajmeve</li><li>Nxjerr në pah përforcime ose riposicionime të pazakonta</li></ul>Kliko një kartë për t'u zmadhuar te rajoni në hartë."
+    },
+    "monitors": {
+      "infoTooltip": "<strong>Monitorët e fjalëkyçeve</strong> Shto çdo term për të gjurmuar përmendjet në lajme drejtpërdrejt në të gjitha burimet e WorldMonitor. Rezultatet përditësohen në kohë reale kur artikujt përkatës pranohen."
+    },
+    "oilInventories": {
+      "infoTooltip": "<strong>Inventarët e naftës</strong> Nafta bruto komerciale dhe rezervat strategjike të SHBA-së, stoqet e gazit natyror, ruajtja e gazit evropian dhe mbulimi i stoqeve të naftës. Burimet përfshijnë Administratën e Informacionit të Energjisë së SHBA dhe Agjencinë Ndërkombëtare të Energjisë."
+    },
+    "orefSirens": {
+      "infoTooltip": "<strong>Sirenat në Izrael</strong><br>Sinjalizime në kohë reale të sirenave për raketa dhe predha nga Komanda e Frontit të Brendshëm të Izraelit.<br><br>Të dhënat merren çdo 10 sekonda. Një tregues i kuq pulsues do të thotë që sirenat janë aktive."
+    },
+    "ukraineSirens": {
+      "infoTooltip": "<strong>Sirenat në Ukrainë</strong><br>Alarmet ajrore për çdo oblast në Ukrainë përmes Ubilling Aerial Alerts, çdo 15 sekonda.<br><br>Përjashton alarmet e përhershme të vitit 2022 (oblasti i Luhanskut, Sevastopoli, Krimea) dhe mban alarmet e pastruara për 90 sekonda për të shmangur vezullimin."
+    },
+    "pizzint": {
+      "title": "Indeksi i Picës së Pentagonit"
+    },
+    "populationExposure": {
+      "infoTooltip": "Kërkohet dendësia e vendit. Trazirat kërkojnë vendndodhje të saktë; UCDP e shënuar si e pasaktë përjashtohet, e panjohura është në pritje. Një vend nga dy burime shfaqet si dy rreshta. Zonat mund të mbivendosen."
+    },
+    "positioning247": {
+      "infoTooltip": "<strong>Pozicionimi 24/7</strong> Stresi i pozicionimit të kontratave të përhershme nga Hyperliquid. Tregtohet gjatë gjithë kohës, duke treguar çfarë po ndërtohet kur tregjet tradicionale janë të mbyllura. Pikë e përbërë (0–100) nga norma e financimit, volumi, interesi i hapur dhe baza spot–perp. Jeshile = long të mbipopulluara (prirje rritëse), e kuqe = short të mbipopulluara (prirje rënëse).",
+      "title": "Pozicionimi 24/7"
+    },
+    "prediction": {
+      "infoTooltip": "<strong>Tregjet e parashikimit</strong> Tregje parashikimi me para reale:<ul><li>Çmimet pasqyrojnë vlerësimet e probabilitetit nga turma</li><li>Volum më i lartë = sinjal më i besueshëm</li><li>Fokus te ngjarjet gjeopolitike dhe aktuale</li></ul>Burimet: Polymarket, Kalshi"
+    },
+    "radiationWatch": {
+      "infoTooltip": "Lexime të paracaktuara EPA RadNet dhe Safecast me pikëzim anomalish dhe sintezë të besimit në burim. Ky panel përgjigjet çfarë është normale, çfarë është e ngritur dhe cilat anomali janë të konfirmuara kundrejt provizore.",
+      "title": "Vëzhgimi i rrezatimit"
+    },
+    "regulation": {
+      "infoTooltip": "<strong>Rregullimi</strong> Veprime rregullatore, ndryshime politikash dhe përditësime zbatimi nga rregullatorët globalë: autoritete financiare, teknologjike, energjetike dhe tregtare. Burimet: botime zyrtare qeveritare dhe të organeve rregullatore."
+    },
+    "renewable": {
+      "infoTooltip": "<strong>Energjia e rinovueshme</strong> Pjesa e prodhimit të energjisë elektrike nga burime të rinovueshme sipas rajonit dhe vitit, plus kapaciteti i instaluar në SHBA për diellin, erën dhe qymyrin (MW). Burimet: Banka Botërore (EG.ELC.RNEW.ZS) dhe Administrata e Informacionit të Energjisë e SHBA."
+    },
+    "sanctionsPressure": {
+      "infoTooltip": "Listat SDN dhe të Konsoliduara të OFAC plus përcaktimet SEMA/JVCFOA të Kanadasë. Rreshtat e vendeve përdorin lidhje të drejtpërdrejta. Flamujt e anijeve dhe regjistrat e avionëve numërohen veçmas nën regjistra; numri zero i aseteve të vendit nuk do të thotë që nuk ka asete të sanksionuara.",
+      "title": "Sanksionet dhe përcaktimet"
+    },
+    "satelliteFires": {
+      "infoTooltip": "Zbulime termike satelitore NASA FIRMS VIIRS në rajonet e monitoruara të konfliktit. Intensitet i lartë = ndriçim >360K dhe besim >80%."
+    },
+    "securityAdvisories": {
+      "infoTooltip": "<strong>Këshilla sigurie</strong><br>Këshilla udhëtimi dhe sinjalizime sigurie nga agjencitë qeveritare të punëve të jashtme:<br><br><strong>Burimet:</strong><br>🇺🇸 Këshillat e udhëtimit të Departamentit të Shtetit të SHBA<br>🇦🇺 AU DFAT Smartraveller<br>🇬🇧 Këshillat e udhëtimit të FCDO të MB<br><br><strong>Nivelet:</strong><br>🟥 Mos udhëto<br>🟧 Rishiko udhëtimin<br>🟨 Tregoni kujdes<br>🟩 Masa normale paraprake"
+    },
+    "serviceStatus": {
+      "infoTooltip": "<strong>Gjendja e shërbimeve</strong> Gjendja operacionale drejtpërdrejt e platformave kryesore cloud, infrastrukturës financiare dhe shërbimeve kritike të internetit. Burimet: faqet zyrtare të statusit (AWS, Azure, GCP, Cloudflare, bursat). Incidentet mund të tregojnë ngjarje më të gjera ndërprerjesh."
+    },
+    "socialVelocity": {
+      "infoTooltip": "<strong>Shpejtësia sociale</strong> Tema në trend dhe përmbajtje virale me rëndësi gjeopolitike. Mat shpejtësinë e mediave sociale: sa shpejt përhapet një histori krahasuar me vlerën bazë. Ndihmon të dalin në pah narrativat në zhvillim para se të arrijnë në lajmet kryesore."
+    },
+    "stablecoins": {
+      "infoTooltip": "<strong>Stablecoin-et</strong> Shëndeti i lidhjes me dollarin, kapitalizimi i tregut dhe volumi 24-orësh për tokenët kryesorë të lidhur me USD (USDT, USDC, DAI, BUSD). Një lidhje e prishur sinjalizon rrezik sistemik."
+    },
+    "stockAnalysis": {
+      "infoTooltip": "<strong>Analiza premium e aksioneve</strong> Analizë e mundësuar nga AI për aksionet në listën tënde të vëzhgimit — sinjale blerje/mbajtje/shitje, objektiva çmimi, rreziqe kryesore dhe katalizatorë, të përditësuara çdo ditë."
+    },
+    "stockBacktest": {
+      "infoTooltip": "<strong>Backtesting premium</strong> Testime historike të performancës për aksionet në listën tënde të vëzhgimit — kthime të kaluara, rënie maksimale dhe metrika paqëndrueshmërie."
+    },
+    "strategicPosture": {
+      "infoTooltip": "<strong>Metodologjia</strong><p>Numëron avionët ushtarakë dhe anijet detare të gjurmuara në çdo teatër.</p><ul><li><strong>Normal:</strong> Nën pragun e teatrit</li><li><strong>I ngritur:</strong> Numri arrin 3 deri në 8, sipas teatrit</li><li><strong>Kritik:</strong> Numri arrin 8 deri në 20, sipas teatrit</li></ul><p>Anijet shtohen në numër deri në gjysmën e pragut të ngritur, ndaj vetëm anijet nuk e ngrenë kurrë nivelin.</p><p><strong>Kapacitet goditjeje:</strong> Cisterna + paralajmërim i hershëm ajror + luftëtarë të pranishëm në numër të mjaftueshëm për operacione të vazhdueshme.</p>"
+    },
+    "strategicRisk": {
+      "infoTooltip": "<strong>Metodologjia</strong> Pikë e përbërë (0–100) që përzien:<ul><li>50% Paqëndrueshmëria e vendeve (5 më të rëndësishmet të peshuara)</li><li>30% Zonat e konvergjencës gjeografike</li><li>20% Incidente të infrastrukturës</li></ul>Rifreskohet automatikisht çdo 5 minuta."
+    },
+    "supplyChain": {
+      "infoTooltip": "<strong>Monitori i zinxhirit të furnizimit</strong> Gjurmim global i logjistikës dhe burimeve:<ul><li><strong>Pikat e ngushta</strong>: gjendja e tranzitit detar, pikët e ndërprerjeve dhe numri i anijeve</li><li><strong>Transporti</strong>: Indeksi Baltic Dry dhe trendet e tarifave të ngarkesave</li><li><strong>Mineralet</strong>: rreziku i përqendrimit të mineraleve kritike (indeksi i përqendrimit të prodhuesve) dhe prodhuesit kryesorë</li></ul>Kliko një kartë të pikës së ngushtë për të zgjeruar grafikun e historisë së tranzitit."
+    },
+    "techEvents": {
+      "infoTooltip": "<strong>Ngjarjet teknologjike</strong> Ngjarje teknologjike të ardhshme dhe të fundit: konferenca, lançime produktesh, dëgjesa rregullatore dhe telefonata fitimesh. Mbledhur nga kalendarët zyrtarë të ngjarjeve dhe burime të industrisë."
+    },
+    "techHubs": {
+      "infoTooltip": "<strong>Aktiviteti i qendrave teknologjike</strong><br>Shfaq qendrat teknologjike me aktivitetin më të madh lajmesh.<br><br><em>Nivelet e aktivitetit:</em><br>• <span style=\"color: {{highColor}}\">I lartë</span> — Lajme të rëndësishme ose pikë 50+<br>• <span style=\"color: {{elevatedColor}}\">I ngritur</span> — Pikë 20–49<br>• <span style=\"color: {{lowColor}}\">I ulët</span> — Pikë nën 20<br><br>Kliko një qendër për t'u zmadhuar te vendndodhja e saj."
+    },
+    "techReadiness": {
+      "infoTooltip": "<strong>Gatishmëria teknologjike</strong> Pikë e përbërë e Bankës Botërore, 0–100. Peshat janë kërkimi dhe zhvillimi 35%, interneti 30%, brezi i gjerë 20% dhe mobili 15%. Përdoruesit e internetit janë përqindje e popullsisë; abonimet mobile janë për 100 persona; shpenzimet e kërkimit janë pjesë e prodhimit ekonomik. Vlerat që mungojnë shfaqen me vijë. Të dhënat përfshijnë 2019–2024."
+    },
+    "telegramIntel": {
+      "infoTooltip": "Sinjale në kohë reale nga kanalet e monitoruara të inteligjencës me burime të hapura në Telegram"
+    },
+    "thermalEscalation": {
+      "infoTooltip": "Grupe anomalish termike FIRMS/VIIRS të paracaktuara me krahasim me vlerën bazë, gjurmim të qëndrueshmërisë dhe kontekst strategjik. Ky panel përgjigjet ku aktiviteti termik është jonormal dhe cilat grupe mund të sinjalizojnë konflikt, ndërprerje industriale ose përshkallëzim.",
+      "title": "Përshkallëzimi termik"
+    },
+    "tradePolicy": {
+      "infoTooltip": "<strong>Politika tregtare</strong> Vlera bazë të përgjithshme tarifash jo-preferenciale nga Organizata Botërore e Tregtisë, me norma efektive të SHBA-së kur ka. Përfshin trendet e tarifave, rrjedhat tregtare, pengesat teknike dhe të sigurisë ushqimore dhe të ardhurat mujore doganore të SHBA-së."
+    },
+    "ucdpEvents": {
+      "infoTooltip": "<strong>Ngjarje të konfliktit të armatosur</strong> Të dhëna konflikti në nivel ngjarjeje nga Universiteti i Uppsalës (UCDP).<ul><li><strong>Me bazë shtetërore</strong>: Qeveri kundrejt grupi rebel</li><li><strong>Jo-shtetërore</strong>: Grup i armatosur kundrejt grupi të armatosur</li><li><strong>Njëanshme</strong>: Dhunë ndaj civilëve</li></ul>Vdekjet shfaqen si vlerësimi më i mirë (diapazon i ulët–i lartë). Dublikatat ACLED filtrohen automatikisht."
+    },
+    "worldClock": {
+      "infoTooltip": "<strong>Ora botërore</strong> Orë lokale drejtpërdrejt dhe statusi i seancës së tregut për qendrat kryesore financiare globale. Tregon statusin e hapur/mbyllur për NYSE, LSE, TSE, SGX dhe bursa të tjera."
+    },
+    "wsbTickerScanner": {
+      "infoTooltip": "<strong>Skaneri i simboleve WallStreetBets</strong> Përmendje simbolesh në kohë reale nga r/wallstreetbets, r/stocks dhe r/investing. Renditur sipas shpeshtësisë së përmendjeve dhe angazhimit. Shpejtësia mat sa shpejt një simbol fiton vrull nëpër postime."
+    },
+    "yieldCurve": {
+      "infoTooltip": "<strong>Kurba e rendimentit dhe normat</strong> Kurba e rendimentit të Thesarit të SHBA-së (2V, 5V, 10V, 30V) dhe diferencat kryesore të normave, përfshirë treguesin e inversionit 10V–2V. Tregon edhe normat e zonës së euros (EURIBOR, ESTR). Një kurbë e përmbysur historikisht paraprin recesionet. Burimi: Federal Reserve Economic Data."
+    },
+    "liveNews": {
+      "readyStatus": "Gati kur të jesh",
+      "playLiveFeed": "Luaj transmetimin drejtpërdrejt"
+    },
+    "newsPanel": {
+      "sortBy": "Rendit sipas",
+      "sortNewest": "Më të rejat",
+      "sortRelevance": "Rëndësia"
+    },
+    "webcams": {
+      "play": "Shiko drejtpërdrejt",
+      "previewStatus": "Gati për luajtje"
+    },
+    "passkeyOffer": {
+      "title": "Të ruhet një passkey?"
+    },
+    "supplyVulnerability": {
+      "title": "Cenueshmëria e mallrave"
+    },
+    "decisionBrief": {
+      "title": "Përmbledhja e vendimit"
+    }
+  },
+  "modals": {
+    "runtimeConfig": {
+      "title": "Konfigurimi i desktopit",
+      "placeholder": {
+        "setSecret": "Vendos sekretin",
+        "staged": "I përgatitur (ruaje me OK)"
+      },
+      "proCloud": "Funksionet pa çelës lokal API përdorin të dhënat cloud të World Monitor.",
+      "skipSetupPro": "Kapërce konfigurimin: hyr me World Monitor Pro për të përdorur të dhënat cloud në vend të çelësave të tu API.",
+      "getPro": "Merr World Monitor Pro",
+      "status": {
+        "invalid": "I pavlefshëm",
+        "looksInvalid": "Duket i pavlefshëm",
+        "missing": "Mungon",
+        "needsKeys": "Kërkon çelësa",
+        "ready": "Gati",
+        "staged": "I përgatitur",
+        "valid": "I vlefshëm"
+      },
+      "summary": {
+        "available": "funksione të disponueshme",
+        "desktop": "Desktop",
+        "secrets": "sekrete lokale të konfiguruara",
+        "web": "Modaliteti web (vetëm lexim, kredenciale të menaxhuara nga serveri)"
+      }
+    },
+    "settingsWindow": {
+      "failed": "Ruajtja dështoi: {{error}}",
+      "invokeFail": "Dështoi ekzekutimi i {{command}}. Kontrollo regjistrin e desktopit.",
+      "logCleared": "Regjistri u pastrua.",
+      "noTraffic": "Ende nuk është regjistruar trafik.",
+      "openApiLog": "U hap regjistri i API",
+      "openLogs": "U hap dosja e regjistrave",
+      "saved": "Cilësimet u ruajtën",
+      "shellCancel": "Anulo",
+      "shellSaveClose": "Ruaj dhe mbyll",
+      "shellSearchPlaceholder": "Kërko në cilësime...",
+      "shellTitle": "Cilësimet e Monitori Global",
+      "sidecarError": "Nuk u arrit sidecar-i për të ndërruar modalitetin e detajuar",
+      "sidecarUnreachable": "Sidecar-i nuk arrihet.",
+      "table": {
+        "time": "Koha",
+        "method": "Metoda",
+        "path": "Rruga",
+        "status": "Statusi",
+        "duration": "Kohëzgjatja"
+      },
+      "validating": "Duke vërtetuar çelësat API...",
+      "verboseOff": "Regjistrimi i detajuar i sidecar-it ÇAKTIVIZUAR (u ruajt)",
+      "verboseOn": "Regjistrimi i detajuar i sidecar-it AKTIVIZUAR (u ruajt)",
+      "verifyFailed": "Çelësat e verifikuar u ruajtën. Dështuan: {{errors}}",
+      "worldMonitor": {
+        "signIn": {
+          "title": "Hyr me Pro",
+          "description": "Pro funksionon këtu pasi të hysh nga dritarja kryesore. Nuk nevojitet çelës."
+        },
+        "apiKey": {
+          "title": "Çelësi i desktopit",
+          "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
+          "description": "Për build-e pa hyrje. Pro: krijo një te Cilësimet → Çelësat API në web; funksionojnë edhe çelësat e planit API. Për përdorim personal; ambientet e përbashkëta ose publike kërkojnë plan API. Ndihmë: worldmonitor.app/docs/api-keys"
+        },
+        "dividerOr": "OSE",
+        "register": {
+          "submitBtn": "Shiko planet"
+        }
+      },
+      "freePanelLimit": "Plani falas: maksimumi {{max}} panele. Përmirëso në PRO për pa kufi."
+    },
+    "mobileWarning": {
+      "title": "Pamja mobile"
+    },
+    "signal": {
+      "title": "GJETJE INTELIGJENCE"
+    }
+  },
+  "popups": {
+    "cyberThreat": {
+      "title": "KËRCËNIM KIBERNETIK"
+    },
+    "gpsJamming": {
+      "title": "Ndërhyrje në navigimin satelitor"
+    },
+    "pipeline": {
+      "title": "TUBACION"
+    },
+    "militaryFlight": {
+      "climbRate": "SHPEJTËSIA E NGRITJES",
+      "manufacturer": "PRODHUESI",
+      "owner": "PRONARI",
+      "builtYear": "VITI I NDËRTIMIT"
+    },
+    "militaryCluster": {
+      "showLess": "Shfaq më pak"
+    }
+  },
+  "dashboardTabs": {
+    "ariaLabel": "Skedat e panelit",
+    "defaultName": "Kryesore",
+    "newTabName": "Skedë e re",
+    "newTabCreated": "U krijua një skedë e re",
+    "tabDeleted": "Skeda \"{{name}}\" u fshi",
+    "addTab": "Shto skedë",
+    "addTabTitle": "Skedë e re (fillon me panelet e paracaktuara)",
+    "addTabTitleSaved": "Skedë e re (fillon me panelet që ruajte)",
+    "newTabOptions": "Opsionet e skedës së re",
+    "newTabStartsDefault": "Skedat e reja fillojnë me panelet e paracaktuara.",
+    "newTabStartsSaved": "Skedat e reja fillojnë me panelet që ruajte.",
+    "newTabOptionsHint": "Skedat që ke tashmë nuk ndryshojnë.",
+    "useThisTabPanels": "Përdor panelet e kësaj skede",
+    "useDefaultPanels": "Përdor panelet e paracaktuara",
+    "renameHint": "{{name}} — kliko dy herë për ta riemërtuar",
+    "deleteTab": "Fshi skedën",
+    "deleteTabAria": "Fshi skedën {{name}}",
+    "tabNameAria": "Emri i skedës",
+    "team": "Ekipi",
+    "teamDashboards": "Panelet e ekipit"
+  },
+  "preferences": {
+    "panelFontScale": "Madhësia e tekstit",
+    "followGlobalFontScale": "Përdor globale"
+  },
+  "countryHistory": {
+    "title": "Historia ditore e vendit"
+  },
+  "teamDashboards": {
+    "desc": "Panele që ndan ekipi yt. Hap një për ta shtuar si skedë të re.",
+    "empty": "Ekipi yt nuk ka ndarë ende asnjë panel. Ndaje këtë skedë që të gjithë në ekipin tënd të marrin panelet, madhësitë dhe hartën e saj.",
+    "open": "Hap {{name}} si skedë të re",
+    "stopSharing": "Ndalo ndarjen e {{name}}",
+    "shareTab": "Ndaje këtë skedë me ekipin tënd",
+    "shareChanges": "Ndaj ndryshimet e kësaj skede me ekipin tënd",
+    "behind": "Ekipi yt e ndryshoi këtë panel pasi e hape.",
+    "getLatest": "Merr versionin më të fundit"
+  }
+}

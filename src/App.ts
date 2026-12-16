@@ -2598,7 +2598,7 @@ export class App {
       nl: 'nl_NL', sv: 'sv_SE', ru: 'ru_RU', uk: 'uk_UA', ar: 'ar_SA', fa: 'fa_IR', zh: 'zh_CN',
       'zh-TW': 'zh_TW',
       ja: 'ja_JP', ko: 'ko_KR', ro: 'ro_RO', tr: 'tr_TR', th: 'th_TH', vi: 'vi_VN',
-      hi: 'hi_IN', sw: 'sw_TZ',
+      hi: 'hi_IN', sw: 'sw_TZ', sq: 'sq_AL',
     };
     // Look the full tag up first: a region-bearing locale (zh-TW) has its own
     // entry above that a region-stripped key would never reach.

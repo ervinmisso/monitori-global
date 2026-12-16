@@ -22,7 +22,7 @@ import enShellTranslation from '../locales/en.shell.json';
 // automatically; the moment they pick another language explicitly, that choice
 // persists here.
 
-const SUPPORTED_LANGUAGES = ['en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl', 'sv', 'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi', 'sw'] as const;
+const SUPPORTED_LANGUAGES = ['en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl', 'sv', 'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi', 'sw', 'sq'] as const;
 type SupportedLanguage = typeof SUPPORTED_LANGUAGES[number];
 
 // Window event fired once the full (non-shell) dictionary for the active
@@ -287,4 +287,5 @@ export const LANGUAGES = [
   { code: 'vi', label: 'Tiếng Việt', flag: '🇻🇳' },
   { code: 'hi', label: 'हिन्दी', flag: '🇮🇳' },
   { code: 'sw', label: 'Kiswahili', flag: '🇹🇿' },
+  { code: 'sq', label: 'Shqip', flag: '🇦🇱' },
 ];

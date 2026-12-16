@@ -1,0 +1,80 @@
+name: Kontrolli javor i versionit te ri upstream
+
+# Nuk bashkon dhe nuk publikon asgje vete. Kur koala73/worldmonitor boton
+# versioni i ri, hap nje Issue me raportin (versioni, ndryshimet, cfare mungon
+# ose eshte vjetruar ne sq.json) dhe, nese ka sekrete, njofton ne Telegram.
+# Ti vendos nese e bashkon dhe e ndertojme imazhin.
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'   # cdo e hene 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Versioni i fundit upstream
+        id: up
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LATEST="$(gh api repos/koala73/worldmonitor/releases/latest --jq .tag_name)"
+          CURRENT="$(tr -d '[:space:]' < .upstream-version)"
+          echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
+          if [ "$LATEST" = "$CURRENT" ]; then echo "new=false" >> "$GITHUB_OUTPUT"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Raporti dhe Issue (vetem kur ka version te ri)
+        if: steps.up.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LATEST: ${{ steps.up.outputs.latest }}
+          CURRENT: ${{ steps.up.outputs.current }}
+        run: |
+          git remote add upstream https://github.com/koala73/worldmonitor.git
+          git fetch --depth=1 upstream "refs/tags/${LATEST}:refs/tags/up-${LATEST}"
+          # Krahaso anglishten e re me perkthimin tone (en.json zevendesohet vetem perkohesisht)
+          cp src/locales/en.json /tmp/en.current.json
+          git show "up-${LATEST}:src/locales/en.json" > src/locales/en.json
+          node scripts/sq-check.mjs --json > /tmp/report.json || true
+          cp /tmp/en.current.json src/locales/en.json
+          {
+            echo "Version i ri upstream: **${LATEST}** (baza jone: ${CURRENT})."
+            echo
+            echo "Raporti i shqipes kundrejt anglishtes se re:"
+            echo '```json'
+            cat /tmp/report.json
+            echo '```'
+            echo
+            echo "Ndryshimet: https://github.com/koala73/worldmonitor/compare/${CURRENT}...${LATEST}"
+            echo
+            echo "Nuk eshte bashkuar asgje. Hapat: bashko etiketen upstream, perkthe cfare mungon ose eshte e vjetruar, perditeso .upstream-version, push (ndertohet imazhi)."
+          } > /tmp/body.md
+          gh issue create --title "Upstream ${LATEST} - kerkon shqyrtim" --body-file /tmp/body.md
+
+      - name: Njoftim Telegram (opsional)
+        if: steps.up.outputs.new == 'true'
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LATEST: ${{ steps.up.outputs.latest }}
+          CURRENT: ${{ steps.up.outputs.current }}
+        run: |
+          if [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT" ]; then
+            curl -fsS "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TG_CHAT}" \
+              --data-urlencode "text=Monitori Global: version i ri upstream ${LATEST} (baza jote ${CURRENT}). Shiko Issue ne GitHub." >/dev/null
+          fi

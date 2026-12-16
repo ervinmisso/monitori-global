@@ -1,0 +1,102 @@
+name: Build imazhin Monitori Global (shqip, ARM64)
+
+# Ndertohet vetem imazhi i aplikacionit (Dockerfile rrenjesor), nativisht ne
+# runner ARM64, pa QEMU. Tre imazhet e tjera (ais-relay, redis-rest, seeders)
+# merren te gatshme nga ghcr.io/koala73/*.
+#
+# Nis vetem kur shtyhet etiketa MT-WM-NNN (nga 40-WM-Dergo.bat).
+# Publikohet: ghcr.io/<pronari>/monitori-global:MT-WM-NNN (+ sq-latest)
+# dhe regjistrohet digest-i (job summary + artefakt) per verifikim ne server.
+#
+# GHCR e krijon paketen PRIVATE ne push-in e pare: ne Package settings ->
+# Change visibility -> Public (ose serveri bben `docker login ghcr.io`).
+
+on:
+  push:
+    tags: ['MT-WM-*']
+  workflow_dispatch:
+
+concurrency:
+  group: sq-image
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Kontrolli i perkthimit shqip (gabime = ndalon build-in)
+        run: node scripts/sq-check.mjs
+
+  build:
+    needs: check
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versioni
+        id: v
+        run: |
+          UP="$(tr -d '[:space:]' < .upstream-version)"
+          MT="$(tr -d '[:space:]' < MT-VERSION.txt)"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "${MT}" ]; then
+            echo "Etiketa ${GITHUB_REF_NAME} nuk perputhet me MT-VERSION.txt (${MT})"; exit 1
+          fi
+          echo "tag=${MT}" >> "$GITHUB_OUTPUT"
+          echo "up=${UP}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          platforms: linux/arm64
+          push: true
+          provenance: mode=max
+          sbom: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/monitori-global:${{ steps.v.outputs.tag }}
+            ghcr.io/${{ github.repository_owner }}/monitori-global:sq-latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.description=Monitori Global (shqip) - bazuar ne World Monitor (AGPL-3.0)
+            org.opencontainers.image.licenses=AGPL-3.0-only
+            org.opencontainers.image.version=${{ steps.v.outputs.tag }}
+
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ghcr.io/${{ github.repository_owner }}/monitori-global
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+
+      - name: Regjistro digest-in
+        run: |
+          {
+            echo "### Imazhi u publikua"
+            echo "- Etiketa: \`${{ steps.v.outputs.tag }}\`"
+            echo "- Digest: \`${{ steps.push.outputs.digest }}\`"
+            echo "- Baza upstream: \`${{ steps.v.outputs.up }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "ghcr.io/${{ github.repository_owner }}/monitori-global:${{ steps.v.outputs.tag }}@${{ steps.push.outputs.digest }}" > image-ref.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-ref
+          path: image-ref.txt

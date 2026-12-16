@@ -35,7 +35,7 @@ export const EXPLICIT_LANGUAGE_STORAGE_KEY = 'wm-locale-explicit';
  * tests/dom/shell-headlines.test.mts keeps the two lists equal.
  */
 export const DIGEST_UI_LANGUAGES: ReadonlySet<string> = new Set(
-  'en bg cs fr de el es hr hu it pl pt nl sv ru uk ar fa zh ja ko ro tr th vi hi sw'.split(' '),
+  'en bg cs fr de el es hr hu it pl pt nl sv ru uk ar fa zh ja ko ro tr th vi hi sw sq'.split(' '),
 );
 
 /**

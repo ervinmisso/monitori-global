@@ -28,7 +28,7 @@ import { MAX_BODY_LEN } from '../../../../src/utils/summary-cache-key';
 
 export const SUMMARY_OUTPUT_LANGUAGES: ReadonlySet<string> = new Set([
   'en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl',
-  'sv', 'sw', 'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi',
+  'sv', 'sw', 'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi', 'sq',
 ]);
 
 /**
@@ -81,7 +81,7 @@ export const TRANSLATE_LANGUAGE_NAMES: Readonly<Record<string, string>> = {
   pt: 'Portuguese', nl: 'Dutch', sv: 'Swedish', sw: 'Swahili', ru: 'Russian',
   uk: 'Ukrainian', ar: 'Arabic', fa: 'Persian', zh: 'Simplified Chinese',
   'zh-TW': 'Traditional Chinese', ja: 'Japanese', ko: 'Korean', ro: 'Romanian',
-  tr: 'Turkish', th: 'Thai', vi: 'Vietnamese', hi: 'Hindi',
+  tr: 'Turkish', th: 'Thai', vi: 'Vietnamese', hi: 'Hindi', sq: 'Albanian',
 };
 
 export function translateLanguageName(targetLang: string): string {
