@@ -568,6 +568,22 @@ export function getStrategicDefaultSources(): Set<string> {
  * The `strategicDefault` flag also makes the feed bypass `filterFeedsByLanguage`
  * so it is fetched regardless of the user's UI language.
  */
+/**
+ * MT-WM-015 | Paketa shqiptare.
+ * Keto burime ekzistojne ne katalog si "country coverage opt-in", pra te fikura
+ * si parazgjedhje. Ne kete fork ndizen si parazgjedhje, sepse faqja perdoret
+ * ne Shqiperi. Lista nuk hiqet nga country-news-opt-ins.json: aty mekanizmi
+ * i migrimit mbetet i paprekur.
+ */
+const ALBANIAN_DEFAULT_SOURCES = [
+  'ABC News Albania',
+  'Reporter.al',
+  'Tirana Times',
+  'Kallxo',
+  'Koha',
+  'Kosovo 2.0',
+] as const;
+
 export const DEFAULT_ENABLED_SOURCES: Record<string, string[]> = {
   politics: ['BBC World', 'Guardian World', 'AP News', 'Reuters World', 'CNN World',
     'New York Times World', 'Washington Post World', 'The Economist', 'The Independent'],
@@ -592,6 +608,7 @@ export const DEFAULT_ENABLED_SOURCES: Record<string, string[]> = {
     ...CAUCASUS_EN_DEFAULT_SOURCES,
     'Sky News',
     ...BBC_UK_DEFAULT_SOURCES,
+    ...ALBANIAN_DEFAULT_SOURCES,
   ],
 
   middleeast: ['BBC Middle East', 'Al Jazeera', 'Al Arabiya', 'Guardian ME', 'BBC Persian', 'Iran International', 'IRNA', 'Mehr News', 'Haaretz', 'Jerusalem Post', 'Ynetnews', 'Asharq News', 'The National', 'Gulf News', 'Yemen Online', 'Syria Direct', '+972 Magazine', 'Naharnet Lebanon', 'Libya Herald', 'Egypt Independent', 'Times of Israel', 'Middle East Eye'],
