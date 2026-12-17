@@ -21,6 +21,7 @@ import {
   runRedisTransaction,
   isRedisConfigured,
   REDIS_PIPELINE_TIMEOUT_MS,
+  parseTimeoutEnv,
 } from '../../../_shared/redis';
 // @ts-expect-error — JS module, no declaration file
 import { captureSilentError } from '../../../../api/_sentry-edge.js';
@@ -462,7 +463,13 @@ const FEED_TIMEOUT_MS = 8_000;
 // Vercel Edge functions have a 25s initial-response ceiling. The digest
 // must fail closed to the warmed in-isolate fallback before the platform does.
 const VERCEL_INITIAL_RESPONSE_LIMIT_MS = 25_000;
-const DIGEST_RESPONSE_TIMEOUT_MS = 14_000;
+// MT-WM-020 | Afati i ndertimit te digest-it, i rregullueshem ne nje server
+// te vete-hostuar me WM_DIGEST_BUILD_TIMEOUT_MS. Parazgjedhja mbetet 14s si
+// upstream. Kufizohet ne 21s: afati i pergjigjes eshte 22s dhe klienti pret 25s.
+const DIGEST_RESPONSE_TIMEOUT_MS = Math.min(
+  parseTimeoutEnv(process.env.WM_DIGEST_BUILD_TIMEOUT_MS, 14_000),
+  21_000,
+);
 const POST_FETCH_HEADROOM_MS = 15_000;
 const RESPONSE_GUARD_BAND_MS = 3_000;
 const RESPONSE_DEADLINE_MS = VERCEL_INITIAL_RESPONSE_LIMIT_MS - RESPONSE_GUARD_BAND_MS;
@@ -3267,6 +3274,11 @@ async function listWholeFeedDigest(
           leaderSlot = beginDigestAttempt(variant, lang, attemptedAt);
           try {
             const result = await buildDigest(variant, lang, (await revokedPromise).urls);
+            // MT-WM-020 | Kohezgjatja e ndertimit, qe deshtimet te mos jene te padukshme.
+            console.log(
+              `[digest-build] ok variant=${variant} lang=${lang} elapsed_ms=${Date.now() - requestStart} ` +
+                `feeds=${result.coverage?.feedCompleted ?? '?'}/${result.coverage?.feedTotal ?? '?'}`,
+            );
             const totalItems = Object.values(result.categories).reduce((sum, b) => sum + b.items.length, 0);
             if (totalItems > 0) {
               leaderSlot = finishSuccessfulDigestAttempt(variant, lang, leaderSlot);
@@ -3330,6 +3342,10 @@ async function listWholeFeedDigest(
     const { data: fresh, source } = cachedResult;
 
     if (fresh === null) {
+      console.warn(
+        `[digest-build] no-result variant=${variant} lang=${lang} source=${source} ` +
+          `leader=${leaderSlot ? 'yes' : 'no'} elapsed_ms=${Date.now() - requestStart}`,
+      );
       markNoCacheResponse(ctx.request);
       if (leaderSlot && !leaderFailure) {
         leaderFailure = publishFailedAttempt(
@@ -3399,7 +3415,14 @@ async function listWholeFeedDigest(
       console.log(`[digest-serving] outcome=fresh variant=${variant} lang=${lang} revoked_dropped=${dropped}`);
     }
     return served;
-  } catch {
+  } catch (err) {
+    // MT-WM-020 | Me pare ky bllok e gelltiste gabimin pa asnje fjale: ndertimet
+    // deshtonin dhe shenoheshin vetem si 'build-error'. Tani shkruhet emri dhe koha.
+    const failure = err as { name?: string; message?: string } | undefined;
+    console.warn(
+      `[digest-build] failed variant=${variant} lang=${lang} elapsed_ms=${Date.now() - requestStart} ` +
+        `error=${failure?.name ?? 'unknown'}: ${String(failure?.message ?? err).slice(0, 160)}`,
+    );
     markNoCacheResponse(ctx.request);
     // A cache-layer timeout rejects outside the fetcher. Name it from the
     // leader's request-start clock without waiting for telemetry; followers
