@@ -575,14 +575,14 @@ export function getStrategicDefaultSources(): Set<string> {
  * ne Shqiperi. Lista nuk hiqet nga country-news-opt-ins.json: aty mekanizmi
  * i migrimit mbetet i paprekur.
  */
-const ALBANIAN_DEFAULT_SOURCES = [
+export const ALBANIAN_DEFAULT_SOURCES: readonly string[] = [
   'ABC News Albania',
   'Reporter.al',
   'Tirana Times',
   'Kallxo',
   'Koha',
   'Kosovo 2.0',
-] as const;
+];
 
 export const DEFAULT_ENABLED_SOURCES: Record<string, string[]> = {
   politics: ['BBC World', 'Guardian World', 'AP News', 'Reuters World', 'CNN World',

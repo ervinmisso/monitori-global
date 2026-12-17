@@ -141,6 +141,7 @@ import {
   computeDefaultDisabledSources,
   computeLegacyDefaultDisabledSources,
   FEEDS_META as FEEDS,
+  ALBANIAN_DEFAULT_SOURCES,
   FREE_CAP_PROTECTED_SOURCES,
   FRONTLINE_EUROPE_PROTECTED_SOURCES,
   getLocaleBoostedSources,
@@ -1471,6 +1472,50 @@ export class App {
           console.log('[App] Applied layout reset migration (v2.5): cleared panel order/spans');
         }
         localStorage.setItem(LAYOUT_RESET_MIGRATION_KEY, 'done');
+      }
+
+      // MT-WM-015 | Rifreskim nje-heresh i pamjes per forkun shqiptar.
+      // Shfletuesit qe e kane hapur faqen perpara kesaj versioni mbajne ne
+      // localStorage skemen e vjeter te paneleve dhe listen e vjeter te
+      // burimeve te fikura. Pa kete, televizionet ne krye, panelet e hequra
+      // dhe burimet shqiptare nuk duken kurre ne nje shfletues te perdorur
+      // me pare. Vlen vetem nje here per shfletues: cdo rirregullim qe ben
+      // perdoruesi me pas ruhet normalisht dhe nuk preket me.
+      const SQ_LAYOUT_KEY = 'wm-sq-layout-v1';
+      if (!localStorage.getItem(SQ_LAYOUT_KEY)) {
+        try {
+          localStorage.removeItem(PANEL_ORDER_KEY);
+          localStorage.removeItem(PANEL_ORDER_KEY + '-bottom');
+          localStorage.removeItem(PANEL_ORDER_KEY + '-bottom-set');
+          clearPanelSpans();
+          for (const key of Object.keys(panelSettings)) {
+            if (!isDynamicPanel(key)) delete panelSettings[key];
+          }
+          for (const [key, cfg] of Object.entries(DEFAULT_PANELS)) {
+            panelSettings[key] = { ...cfg };
+          }
+          saveToStorage(STORAGE_KEYS.panels, panelSettings);
+          console.log('[App] MT-WM-015: pamja u kthye te parazgjedhjet shqiptare');
+        } catch {
+          // Skema e ruajtur e paperdorshme; parazgjedhjet e kodit vlejne gjithsesi.
+        }
+        try {
+          const rawDisabled = localStorage.getItem(STORAGE_KEYS.disabledFeeds);
+          if (rawDisabled) {
+            const parsedDisabled: unknown = JSON.parse(rawDisabled);
+            if (Array.isArray(parsedDisabled)) {
+              const keptDisabled = parsedDisabled.filter(
+                (name: unknown) => typeof name === 'string' && !ALBANIAN_DEFAULT_SOURCES.includes(name),
+              );
+              if (keptDisabled.length !== parsedDisabled.length) {
+                localStorage.setItem(STORAGE_KEYS.disabledFeeds, JSON.stringify(keptDisabled));
+              }
+            }
+          }
+        } catch {
+          // Lista e burimeve te fikura e paperdorshme; lihet e paprekur.
+        }
+        localStorage.setItem(SQ_LAYOUT_KEY, 'done');
       }
     }
 
