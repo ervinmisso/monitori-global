@@ -19,8 +19,24 @@ export interface BuiltinLiveChannel extends LiveChannel {
   id: LiveNewsSlotId;
 }
 
+// Kanalet shqiptare (MT-WM-013): rendi ketu eshte rendi ne faqe, keshtu dalin te parat.
+// Kanalet shqiptare (MT-WM-013): rendi ketu eshte rendi ne faqe.
+const ALBANIAN_CHANNEL_IDS = ['top-channel', 'euronews-al', 'news24-al', 'klan-al', 'report-al', 'topnews-al', 'a2cnn-al', 'oranews-al', 'syri-al', 'vizionplus-al', 'cna-al', 'zjarr-al'];
+
 // Full variant: World news channels (24/7 live streams)
 const FULL_LIVE_CHANNELS: BuiltinLiveChannel[] = [
+  { id: 'top-channel', name: 'Top Channel', handle: '@TopChannelAlbania' },
+  { id: 'euronews-al', name: 'Euronews Albania', handle: '@euronewsalbania' },
+  { id: 'news24-al', name: 'News 24', handle: '@News24Albania' },
+  { id: 'klan-al', name: 'TV Klan', handle: '@TvKlanAlbania' },
+  { id: 'report-al', name: 'Report TV' },
+  { id: 'topnews-al', name: 'Top News' },
+  { id: 'a2cnn-al', name: 'A2 CNN' },
+  { id: 'oranews-al', name: 'Ora News' },
+  { id: 'syri-al', name: 'Syri TV' },
+  { id: 'vizionplus-al', name: 'Vizion Plus' },
+  { id: 'cna-al', name: 'CNA' },
+  { id: 'zjarr-al', name: 'Zjarr TV' },
   { id: 'bloomberg', name: 'Bloomberg', handle: '@markets' },
   { id: 'sky', name: 'SkyNews', handle: '@SkyNews' },
   { id: 'euronews', name: 'Euronews', handle: '@euronews' },
@@ -144,6 +160,7 @@ export const OPTIONAL_LIVE_CHANNELS: BuiltinLiveChannel[] = [
 ];
 
 const _REGION_ENTRIES: { key: string; labelKey: string; channelIds: string[] }[] = [
+  { key: 'al', labelKey: 'components.liveNews.regionAlbania', channelIds: [...ALBANIAN_CHANNEL_IDS] },
   { key: 'na', labelKey: 'components.liveNews.regionNorthAmerica', channelIds: ['bloomberg', 'yahoo', 'cnn', 'fox-news', 'livenow-fox', 'newsmax', 'abc-news', 'cbs-news', 'nbc-news', 'cbc-news', 'ctv-news', 'reuters-tv', 'nasa'] },
   { key: 'eu', labelKey: 'components.liveNews.regionEurope', channelIds: ['sky', 'euronews', 'dw', 'france24', 'bbc-news', 'gb-news', 'the-guardian', 'france24-en', 'phoenix', 'rtp3', 'welt', 'rtve', 'trt-haber', 'ntv-turkey', 'cnn-turk', 'tv-rain', 'rt', 'tvp-info', 'telewizja-republika', 'tagesschau24', 'euronews-fr', 'euronews-gr', 'skai-tv', 'ert-news', 'france24-fr', 'france-info', 'bfmtv', 'tv5monde-info', 'nrk1'] },
   { key: 'latam', labelKey: 'components.liveNews.regionLatinAmerica', channelIds: ['cnn-brasil', 'jovem-pan', 'record-news', 'band-jornalismo', 'tn-argentina', 'c5n', 'milenio', 'noticias-caracol', 'ntn24', 't13', 'dw-espanol', 'rt-espanol', 'cgtn-espanol'] },

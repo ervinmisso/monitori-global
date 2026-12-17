@@ -89,6 +89,26 @@ export const WEBCAM_GRID_PRIORITY = [
  * channel's live embed where YouTube allows it. A channel with [] is hidden from Available channels.
  */
 export const LIVE_NEWS_SOURCES = {
+  // ---------------------------------------------------------------------------
+  // Kanalet shqiptare (MT-WM-013). Verifikuar ne server me 17.12.2026.
+  // Rendi brenda cdo slot-i: burimi zyrtar i transmetuesit i pari.
+  // Vetem https: nje lidhje http do te bllokohej nga shfletuesi te nje faqe https.
+  // ---------------------------------------------------------------------------
+  'top-channel': ['https://www.youtube.com/channel/UCyny-dfYPbE-CjAkzkZqF8A'],
+  'euronews-al': ['https://www.youtube.com/channel/UChR-A__NS_C5kHDWj3PeAhw'],
+  'news24-al': ['https://www.youtube.com/channel/UC8X73IwfsLqlTaAHbXG05lg'],
+  'klan-al': ['https://www.youtube.com/channel/UCrTJruKSrk2Z94AWDptrbaA'],
+  'report-al': ['https://www.youtube.com/channel/UCk_fYBSdzmwhZEDPG5L4ShQ'],
+  'topnews-al': ['https://www.youtube.com/channel/UCawAWp2r4U68paR9dmxwjTg'],
+  // A2 CNN transmeton vete nga digicom.al.
+  'a2cnn-al': ['https://livea2cnn.digicom.al/live/smil:a2cnnweb.stream.smil/playlist.m3u8'],
+  'oranews-al': ['https://live1.mediadesk.al/oranews.m3u8'],
+  // Syri TV transmeton vete nga stream.syritv.al.
+  'syri-al': ['https://stream.syritv.al/live/syritv/playlist.m3u8'],
+  'vizionplus-al': ['https://tringliveviz.akamaized.net/delta/105/out/u/qwaszxerdfcvrtryuy.m3u8'],
+  'cna-al': ['https://live1.mediadesk.al/cnatvlive.m3u8'],
+  'zjarr-al': ['https://zjarr.future.al/hls/playlist.m3u8'],
+
   bloomberg: [
     'https://www.bloomberg.com/media-manifest/streams/us.m3u8',
     'https://www.youtube.com/watch?v=QB5BNdBFujE',

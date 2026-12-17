@@ -826,7 +826,8 @@
     },
     "liveNews": {
       "readyStatus": "Gati kur të jesh",
-      "playLiveFeed": "Luaj transmetimin drejtpërdrejt"
+      "playLiveFeed": "Luaj transmetimin drejtpërdrejt",
+      "regionAlbania": "Shqipëri"
     },
     "newsPanel": {
       "sortBy": "Rendit sipas",

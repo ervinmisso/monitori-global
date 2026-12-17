@@ -2,6 +2,42 @@
   "generatedFrom": "src/config/live-video-sources.ts",
   "channels": [
     {
+      "channelId": "UCyny-dfYPbE-CjAkzkZqF8A",
+      "slots": [
+        "live-news/top-channel"
+      ]
+    },
+    {
+      "channelId": "UChR-A__NS_C5kHDWj3PeAhw",
+      "slots": [
+        "live-news/euronews-al"
+      ]
+    },
+    {
+      "channelId": "UC8X73IwfsLqlTaAHbXG05lg",
+      "slots": [
+        "live-news/news24-al"
+      ]
+    },
+    {
+      "channelId": "UCrTJruKSrk2Z94AWDptrbaA",
+      "slots": [
+        "live-news/klan-al"
+      ]
+    },
+    {
+      "channelId": "UCk_fYBSdzmwhZEDPG5L4ShQ",
+      "slots": [
+        "live-news/report-al"
+      ]
+    },
+    {
+      "channelId": "UCawAWp2r4U68paR9dmxwjTg",
+      "slots": [
+        "live-news/topnews-al"
+      ]
+    },
+    {
       "channelId": "UCIALMKvObZNtJ6AmdCLP7Lg",
       "slots": [
         "live-news/bloomberg"

@@ -2730,6 +2730,7 @@
       "noResults": "No channels found matching \"{{term}}\"",
       "customChannel": "Custom channel",
       "regionNorthAmerica": "North America",
+      "regionAlbania": "Albania",
       "regionEurope": "Europe",
       "regionLatinAmerica": "Latin America",
       "regionAsia": "Asia",
