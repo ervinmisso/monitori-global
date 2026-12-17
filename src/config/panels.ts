@@ -33,26 +33,26 @@ const LIVE_MEDIA_PANELS_ENABLED = typeof import.meta.env === 'undefined'
 // away via "+ Add panels" / Settings and enabled by Mission presets).
 const FULL_PANELS: Record<string, PanelConfig> = {
   map: { name: 'Global Map', enabled: true, priority: 1 },
+  // MT-WM-014: televizionet ne krye, menjehere pas hartes.
+  'live-news': { name: 'Live News', enabled: LIVE_MEDIA_PANELS_ENABLED, priority: 1 },
   // Starter Row 1-2: core news, AI synthesis, country risk, markets
   politics: { name: 'World News', enabled: true, priority: 1 },
   insights: { name: 'AI Insights', enabled: true, priority: 1 },
   cii: { name: 'Country Instability', enabled: true, priority: 1, ...(_desktop && { premium: 'enhanced' as const }) },
   markets: { name: 'Markets', enabled: true, priority: 1 },
   // Core regional feeds, commodities/energy, risk, and supply chain
-  us: { name: 'United States', enabled: true, priority: 1 },
+  us: { name: 'United States', enabled: false, priority: 1 },
   europe: { name: 'Europe', enabled: true, priority: 1 },
-  middleeast: { name: 'Middle East', enabled: true, priority: 1 },
-  asia: { name: 'Asia-Pacific', enabled: true, priority: 1 },
-  commodities: { name: 'Metals & Materials', enabled: true, priority: 1 },
-  'energy-complex': { name: 'Energy Complex', enabled: true, priority: 1 },
-  'strategic-risk': { name: 'Strategic Risk Overview', enabled: true, priority: 1, ...(_desktop && { premium: 'enhanced' as const }) },
-  'supply-chain': { name: 'Supply Chain', enabled: true, priority: 1, ...(_desktop && { premium: 'enhanced' as const }) },
-  polymarket: { name: 'Predictions', enabled: true, priority: 1 },
-  // Live video demoted below readable headlines and core market/risk panels
-  'live-news': { name: 'Live News', enabled: LIVE_MEDIA_PANELS_ENABLED, priority: 1 },
+  middleeast: { name: 'Middle East', enabled: false, priority: 1 },
+  asia: { name: 'Asia-Pacific', enabled: false, priority: 1 },
+  commodities: { name: 'Metals & Materials', enabled: false, priority: 1 },
+  'energy-complex': { name: 'Energy Complex', enabled: false, priority: 1 },
+  'strategic-risk': { name: 'Strategic Risk Overview', enabled: false, priority: 1, ...(_desktop && { premium: 'enhanced' as const }) },
+  'supply-chain': { name: 'Supply Chain', enabled: false, priority: 1, ...(_desktop && { premium: 'enhanced' as const }) },
+  polymarket: { name: 'Predictions', enabled: false, priority: 1 },
   // Selective Pro-locked teasers (2 slots instead of 15 scattered across the grid)
-  'latest-brief': { name: 'Latest Brief', enabled: true, priority: 1, premium: 'locked' as const },
-  'stock-analysis': { name: 'Stock Analysis', enabled: true, priority: 1, premium: 'locked' as const },
+  'latest-brief': { name: 'Latest Brief', enabled: false, priority: 1, premium: 'locked' as const },
+  'stock-analysis': { name: 'Stock Analysis', enabled: false, priority: 1, premium: 'locked' as const },
   // Opt-in panels: available in "+ Add panels" / Settings and Mission presets
   'live-webcams': { name: 'Live Webcams', enabled: false, priority: 1 },
   'windy-webcams': { name: 'Windy Live Webcam', enabled: false, priority: 2 },
