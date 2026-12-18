@@ -9022,6 +9022,34 @@
       ]
     },
     {
+      "host": "live1.mediadesk.al",
+      "provider": "live1.mediadesk.al",
+      "kind": "feed",
+      "observed": true,
+      "license": "Excluded: live-video playback transport; channel/provider terms apply separately",
+      "attribution": "Excluded from the external-provider count: presentation-only HLS stream, not an ingested dataset.",
+      "status": "excluded",
+      "references": [
+        {
+          "path": "src/config/live-video-sources.ts"
+        }
+      ]
+    },
+    {
+      "host": "livea2cnn.digicom.al",
+      "provider": "livea2cnn.digicom.al",
+      "kind": "feed",
+      "observed": true,
+      "license": "Excluded: live-video playback transport; channel/provider terms apply separately",
+      "attribution": "Excluded from the external-provider count: presentation-only HLS stream, not an ingested dataset.",
+      "status": "excluded",
+      "references": [
+        {
+          "path": "src/config/live-video-sources.ts"
+        }
+      ]
+    },
+    {
       "host": "liveedge-arisenews.visioncdn.com",
       "provider": "liveedge-arisenews.visioncdn.com",
       "kind": "feed",
@@ -12908,6 +12936,20 @@
       ]
     },
     {
+      "host": "server.arcgisonline.com",
+      "provider": "server.arcgisonline.com",
+      "kind": "structured",
+      "observed": true,
+      "license": "Provider terms for this upstream API/dataset; verify before redistribution",
+      "attribution": "Credit server.arcgisonline.com and link to the original upstream API/dataset.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "src/config/basemap-styles.ts"
+        }
+      ]
+    },
+    {
       "host": "services.arcgis.com",
       "provider": "Toronto Police Service",
       "kind": "structured",
@@ -13787,6 +13829,20 @@
       "license": "Excluded: live-video playback transport; channel/provider terms apply separately",
       "attribution": "Excluded from the external-provider count: presentation-only HLS stream, not an ingested dataset.",
       "status": "excluded"
+    },
+    {
+      "host": "stream.syritv.al",
+      "provider": "stream.syritv.al",
+      "kind": "feed",
+      "observed": true,
+      "license": "Excluded: live-video playback transport; channel/provider terms apply separately",
+      "attribution": "Excluded from the external-provider count: presentation-only HLS stream, not an ingested dataset.",
+      "status": "excluded",
+      "references": [
+        {
+          "path": "src/config/live-video-sources.ts"
+        }
+      ]
     },
     {
       "host": "streaming-live.rtp.pt",
@@ -15140,6 +15196,20 @@
       "references": [
         {
           "path": "scripts/shared/news-catalog.json"
+        }
+      ]
+    },
+    {
+      "host": "tringliveviz.akamaized.net",
+      "provider": "tringliveviz.akamaized.net",
+      "kind": "feed",
+      "observed": true,
+      "license": "Excluded: live-video playback transport; channel/provider terms apply separately",
+      "attribution": "Excluded from the external-provider count: presentation-only HLS stream, not an ingested dataset.",
+      "status": "excluded",
+      "references": [
+        {
+          "path": "src/config/live-video-sources.ts"
         }
       ]
     },
@@ -24241,6 +24311,20 @@
       ]
     },
     {
+      "host": "zjarr.future.al",
+      "provider": "zjarr.future.al",
+      "kind": "feed",
+      "observed": true,
+      "license": "Excluded: live-video playback transport; channel/provider terms apply separately",
+      "attribution": "Excluded from the external-provider count: presentation-only HLS stream, not an ingested dataset.",
+      "status": "excluded",
+      "references": [
+        {
+          "path": "src/config/live-video-sources.ts"
+        }
+      ]
+    },
+    {
       "host": "zn.ua",
       "provider": "zn.ua",
       "kind": "feed",
@@ -24265,76 +24349,6 @@
       "references": [
         {
           "path": "scripts/shared/news-catalog.json"
-        }
-      ]
-    },
-    {
-      "host": "live1.mediadesk.al",
-      "provider": "live1.mediadesk.al",
-      "kind": "feed",
-      "observed": true,
-      "license": "Excluded: live-video playback transport; channel/provider terms apply separately",
-      "attribution": "Excluded from the external-provider count: presentation-only HLS stream, not an ingested dataset.",
-      "status": "excluded",
-      "references": [
-        {
-          "path": "src/config/live-video-sources.ts"
-        }
-      ]
-    },
-    {
-      "host": "livea2cnn.digicom.al",
-      "provider": "livea2cnn.digicom.al",
-      "kind": "feed",
-      "observed": true,
-      "license": "Excluded: live-video playback transport; channel/provider terms apply separately",
-      "attribution": "Excluded from the external-provider count: presentation-only HLS stream, not an ingested dataset.",
-      "status": "excluded",
-      "references": [
-        {
-          "path": "src/config/live-video-sources.ts"
-        }
-      ]
-    },
-    {
-      "host": "stream.syritv.al",
-      "provider": "stream.syritv.al",
-      "kind": "feed",
-      "observed": true,
-      "license": "Excluded: live-video playback transport; channel/provider terms apply separately",
-      "attribution": "Excluded from the external-provider count: presentation-only HLS stream, not an ingested dataset.",
-      "status": "excluded",
-      "references": [
-        {
-          "path": "src/config/live-video-sources.ts"
-        }
-      ]
-    },
-    {
-      "host": "tringliveviz.akamaized.net",
-      "provider": "tringliveviz.akamaized.net",
-      "kind": "feed",
-      "observed": true,
-      "license": "Excluded: live-video playback transport; channel/provider terms apply separately",
-      "attribution": "Excluded from the external-provider count: presentation-only HLS stream, not an ingested dataset.",
-      "status": "excluded",
-      "references": [
-        {
-          "path": "src/config/live-video-sources.ts"
-        }
-      ]
-    },
-    {
-      "host": "zjarr.future.al",
-      "provider": "zjarr.future.al",
-      "kind": "feed",
-      "observed": true,
-      "license": "Excluded: live-video playback transport; channel/provider terms apply separately",
-      "attribution": "Excluded from the external-provider count: presentation-only HLS stream, not an ingested dataset.",
-      "status": "excluded",
-      "references": [
-        {
-          "path": "src/config/live-video-sources.ts"
         }
       ]
     }
