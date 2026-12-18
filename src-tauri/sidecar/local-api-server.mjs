@@ -3004,6 +3004,17 @@ async function dispatch(requestUrl, req, routes, context) {
 
     const body = ['GET', 'HEAD'].includes(req.method) ? undefined : await readBody(req);
     const hdrs = toHeaders(req.headers, { stripOrigin: true });
+    // MissoTech MT-WM-029: /api/mt-traffic-tile spends a Google quota and only
+    // serves our own pages. Pass it the caller's fetch-site and referer (which
+    // stripOrigin removes) under names the client cannot pre-set.
+    hdrs.delete('x-mt-fetch-site');
+    hdrs.delete('x-mt-referer');
+    if (requestUrl.pathname === '/api/mt-traffic-tile') {
+      const mtSite = req.headers['sec-fetch-site'];
+      const mtRef = req.headers.referer || req.headers.origin;
+      if (typeof mtSite === 'string') hdrs.set('x-mt-fetch-site', mtSite);
+      if (typeof mtRef === 'string') hdrs.set('x-mt-referer', mtRef);
+    }
     hdrs.set('Origin', `http://127.0.0.1:${context.port}`);
     // The OpenSky route is product-only. Its local handler requires the
     // desktop product key in addition to the native transport token that was

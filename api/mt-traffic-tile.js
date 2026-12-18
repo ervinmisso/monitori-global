@@ -51,12 +51,13 @@ const DEFAULT_ALLOWED_HOSTS = 'world.missotech.com,127.0.0.1:3000,localhost:3000
 
 /** Only our own pages may spend the quota: same-origin fetch or a Referer from an allowed host. */
 function fromOwnSite(req) {
-  const site = req.headers.get('sec-fetch-site');
+  // The docker sidecar strips Origin/Referer/Sec-Fetch-* and passes them as x-mt-*.
+  const site = req.headers.get('x-mt-fetch-site') || req.headers.get('sec-fetch-site');
   if (site === 'same-origin') return true;
   if (site && site !== 'none') return false;
   const allowed = String(globalThis.process?.env?.MT_TRAFFIC_ALLOWED_HOSTS || DEFAULT_ALLOWED_HOSTS)
     .split(',').map((h) => h.trim().toLowerCase()).filter(Boolean);
-  const ref = req.headers.get('referer') || req.headers.get('origin') || '';
+  const ref = req.headers.get('x-mt-referer') || req.headers.get('referer') || req.headers.get('origin') || '';
   try { return allowed.includes(new URL(ref).host.toLowerCase()); } catch { return false; }
 }
 
