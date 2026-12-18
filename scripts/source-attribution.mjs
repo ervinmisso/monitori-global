@@ -1640,6 +1640,10 @@ const EXCLUDED_HOSTS = new Set([
   'openstreetmap.org',
   'www.openstreetmap.org',
   'protomaps.com',
+  // MT-WM-022 | Pllakat e hartes satelitore (Esri World Imagery dhe shtresa
+  // e kufijve/emrave): transport per vizatimin e hartes, si CARTO dhe
+  // OpenFreeMap, jo te dhena te grumbulluara.
+  'server.arcgisonline.com',
   // Video-page URLs and embeds are presentation transport, not ingested
   // upstream datasets; keep them out of the provider count like native HLS.
   // The channel /live page reader (scripts/lib/live-video-channel-live.mjs)

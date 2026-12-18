@@ -12940,9 +12940,9 @@
       "provider": "server.arcgisonline.com",
       "kind": "structured",
       "observed": true,
-      "license": "Provider terms for this upstream API/dataset; verify before redistribution",
-      "attribution": "Credit server.arcgisonline.com and link to the original upstream API/dataset.",
-      "status": "terms-review",
+      "license": "Excluded: first-party, control-plane, UI, or rendering transport",
+      "attribution": "Excluded from the external-provider count: not an ingested upstream dataset.",
+      "status": "excluded",
       "references": [
         {
           "path": "src/config/basemap-styles.ts"
