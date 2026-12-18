@@ -1219,6 +1219,13 @@
       "reason": "Migrating to analyst/v1.ListAgentSkills in commit 9 of #3207. Blocked on sebuf#150.",
       "owner": "@SebastienMelki",
       "removal_issue": "#3207"
+    },
+    {
+      "path": "api/mt-traffic-tile.js",
+      "category": "upstream-proxy",
+      "reason": "MissoTech self-host: raw pass-through of Google Map Tiles API 2D roadmap tiles with the live traffic layer for a focused zone, so the server-held key never reaches the browser. Binary PNG tiles, not an RPC envelope.",
+      "owner": "@SebastienMelki",
+      "removal_issue": null
     }
   ]
 }

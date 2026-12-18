@@ -232,6 +232,7 @@ import type { No2ActivityRegionView, No2ActivitySnapshot } from '@/services/econ
 import type { NotamAirspaceRestriction } from '@/services/notam-airspace';
 import { dispatchWebcamLayerClick } from '@/components/map/webcam-click';
 import { openWebcamViewer } from '@/components/map/webcam-viewer';
+import { MtTrafficControl } from '@/components/map/mt-traffic';
 import {
   type BBox,
   type BoundedFeature,
@@ -869,6 +870,7 @@ export class DeckGLMap {
     activeWindowMs: DECK_ACTIVE_FRAME_WINDOW_MS,
   });
   private maplibreMap: maplibregl.Map | null = null;
+  private mtTraffic: MtTrafficControl | null = null;
   private state: DeckMapState;
   private popup: MapPopup;
   private isResizing = false;
@@ -6574,6 +6576,10 @@ export class DeckGLMap {
       else if (target.classList.contains('zoom-reset')) this.resetView();
     });
     this.zoomControlsEl = controls.querySelector('.zoom-controls');
+    try {
+      this.mtTraffic = new MtTrafficControl(() => this.maplibreMap, this.container);
+      this.zoomControlsEl?.append(this.mtTraffic.button);
+    } catch (err) { console.warn('[DeckGLMap] traffic control failed:', err); }
     if (this.mountedMapControl) this.zoomControlsEl?.append(this.mountedMapControl);
 
     const viewSelect = controls.querySelector('.view-select') as HTMLSelectElement;
@@ -9731,6 +9737,7 @@ export class DeckGLMap {
       improveBasemapLabels(this.maplibreMap, isLightMapTheme(isHappyVariant ? getCurrentTheme() : mapTheme));
       this.loadCountryBoundaries();
       if (this.radarActive) this.applyRadarLayer();
+      this.mtTraffic?.reapply();
       const paintTheme = isLightMapTheme(mapTheme) ? 'light' as const : 'dark' as const;
       this.updateCountryLayerPaint(paintTheme);
       this.render();
@@ -9796,6 +9803,7 @@ export class DeckGLMap {
       improveBasemapLabels(this.maplibreMap, isLightMapTheme(mapTheme));
       this.loadCountryBoundaries();
       if (this.radarActive) this.applyRadarLayer();
+      this.mtTraffic?.reapply();
       const paintTheme = isLightMapTheme(mapTheme) ? 'light' as const : 'dark' as const;
       this.updateCountryLayerPaint(paintTheme);
       this.render();

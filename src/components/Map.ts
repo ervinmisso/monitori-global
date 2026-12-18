@@ -54,6 +54,7 @@ import { aiDataCenterDotRadius, aiDataCenterSizingMW, orderForDrawing } from './
 import { AI_RESEARCH_LAB_SITES } from '@/config/ai-research-labs';
 import { worldTopologyUrl, UNDERSEA_CABLES, getCableSegments, NUCLEAR_FACILITIES, SANCTIONED_COUNTRIES, ECONOMIC_CENTERS, SPACEPORTS, CRITICAL_MINERALS } from '@/config/geo-map';
 import { mountWebcamPinButton } from '@/services/webcams/pinned-store';
+import { openWebcamViewer } from '@/components/map/webcam-viewer';
 import type { WebcamEntry, WebcamCluster } from '@/generated/client/worldmonitor/webcam/v1/service_client';
 import { tokenizeForMatch, matchKeyword, findMatchingKeywords } from '@/utils/keyword-match';
 import { MapPopup, weatherPopupContent } from './MapPopup';
@@ -4395,7 +4396,10 @@ export class MapComponent {
           if (isCluster) {
             this.showWebcamClusterPopup(cam as WebcamCluster, e.clientX, e.clientY);
           } else {
-            this.showWebcamTooltip(cam as WebcamEntry, e.clientX, e.clientY);
+            // MissoTech MT-WM-028: same in-app viewer as the WebGL map.
+            const leaf = cam as WebcamEntry;
+            this.container.querySelector('.webcam-tooltip')?.remove();
+            openWebcamViewer({ webcamId: leaf.webcamId, title: leaf.title, country: leaf.country, category: leaf.category, lat: leaf.lat, lng: leaf.lng });
           }
         });
         this.appendOverlay(dot);

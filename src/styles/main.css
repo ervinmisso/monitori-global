@@ -33475,3 +33475,31 @@ body.playback-mode .analyst-floating-backdrop,
   .mt-webcam-viewer { padding: 0; align-items: stretch; }
   .mt-webcam-viewer__box { max-height: 100vh; border-radius: 0; justify-content: center; }
 }
+
+/* MissoTech MT-WM-028 — Google live traffic (focused zone) */
+.mt-traffic-btn--on {
+  border-color: #1a73e8 !important;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.45);
+}
+.mt-traffic-btn--busy { opacity: 0.6; cursor: progress; }
+.mt-traffic-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  max-width: calc(100% - 120px);
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #202124;
+  font-size: var(--fs-xs);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mt-traffic-badge strong { font-weight: var(--fw-strong); }
+.mt-traffic-badge--error { background: rgba(255, 236, 236, 0.95); color: #a50e0e; }
