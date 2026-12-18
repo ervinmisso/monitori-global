@@ -219,9 +219,7 @@ import {
 import { formatResilienceServerLevel } from './resilience-widget-utils';
 
 import { isAllowedPreviewUrl } from '@/utils/imagery-preview';
-import { mountWebcamPinButton } from '@/services/webcams/pinned-store';
 import type { WebcamEntry, WebcamCluster } from '@/generated/client/worldmonitor/webcam/v1/service_client';
-import { fetchWebcamImage } from '@/services/webcams';
 import { setTrustedHtml, trustedHtml } from '@/utils/dom-utils';
 import { summarizeRenderTiming, formatRenderTiming } from '@/components/map/render-timing';
 import { DeferredHeavyCommit } from '@/components/map/deferred-layer-commit';
@@ -232,7 +230,8 @@ import { NOTAM_AIRSPACE_COLORS, notamAirspaceTooltip } from '@/components/map/no
 import { NO2_ACTIVITY_LEGEND, no2ActivityFill, no2ActivityTooltip, NO2_ACTIVITY_COLORS, no2StateLabel } from '@/components/map/no2-activity-style';
 import type { No2ActivityRegionView, No2ActivitySnapshot } from '@/services/economic/no2-activity';
 import type { NotamAirspaceRestriction } from '@/services/notam-airspace';
-import { dispatchWebcamLayerClick, resolveWebcamStreamUrl, type WebcamLeafLike } from '@/components/map/webcam-click';
+import { dispatchWebcamLayerClick } from '@/components/map/webcam-click';
+import { openWebcamViewer } from '@/components/map/webcam-viewer';
 import {
   type BBox,
   type BoundedFeature,
@@ -6511,81 +6510,14 @@ export class DeckGLMap {
   private handleWebcamLayerClick(info: PickingInfo): boolean {
     return dispatchWebcamLayerClick(info.object, {
       onLeaf: (webcam) => {
-        this.showWebcamClickPopup(webcam, info.x, info.y);
+        this.container.querySelector('.deckgl-webcam-popup')?.remove();
+        openWebcamViewer(webcam);
       },
       onCluster: (cluster) => {
         const currentZoom = this.maplibreMap?.getZoom() ?? this.state.zoom;
         this.setCenter(cluster.lat, cluster.lng, Math.min(currentZoom + 2, 14));
       },
     });
-  }
-
-  private async showWebcamClickPopup(webcam: WebcamLeafLike, x: number, y: number): Promise<void> {
-    // Remove any existing popup
-    this.container.querySelector('.deckgl-webcam-popup')?.remove();
-
-    const popup = document.createElement('div');
-    popup.className = 'deckgl-webcam-popup';
-    popup.style.position = 'absolute';
-    popup.style.left = x + 'px';
-    popup.style.top = y + 'px';
-    popup.style.zIndex = '1000';
-
-    const titleEl = document.createElement('div');
-    titleEl.className = 'deckgl-webcam-popup-title';
-    titleEl.textContent = webcam.title || webcam.webcamId || '';
-    popup.appendChild(titleEl);
-
-    const locationEl = document.createElement('div');
-    locationEl.className = 'deckgl-webcam-popup-location';
-    locationEl.textContent = webcam.country || '';
-    popup.appendChild(locationEl);
-
-    const id = webcam.webcamId;
-    const streamUrl = resolveWebcamStreamUrl(webcam);
-    if (streamUrl) {
-      const link = document.createElement('a');
-      link.className = 'deckgl-webcam-popup-link';
-      link.href = streamUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Open on Windy \u2197';
-      popup.appendChild(link);
-    }
-
-    let imageData: Awaited<ReturnType<typeof fetchWebcamImage>> | null = null;
-    const pinBtn = mountWebcamPinButton(() => ({
-      webcamId: id,
-      title: webcam.title || imageData?.title || '',
-      lat: webcam.lat,
-      lng: webcam.lng,
-      category: webcam.category || 'other',
-      country: webcam.country || '',
-      playerUrl: imageData?.playerUrl || '',
-    }));
-    popup.appendChild(pinBtn);
-
-    const cleanup = () => {
-      popup.remove();
-      document.removeEventListener('click', closeHandler);
-      clearTimeout(autoDismiss);
-    };
-    const closeHandler = (e: MouseEvent) => {
-      if (!popup.contains(e.target as Node)) cleanup();
-    };
-    const autoDismiss = setTimeout(cleanup, 8000);
-    setTimeout(() => document.addEventListener('click', closeHandler), 0);
-
-    // Show immediately so a slow image fetch cannot look like a dead click.
-    this.container.appendChild(popup);
-
-    imageData = await fetchWebcamImage(id).catch(() => null);
-    if (!popup.isConnected) return;
-
-    if (imageData?.windyUrl) {
-      const existing = popup.querySelector<HTMLAnchorElement>('.deckgl-webcam-popup-link');
-      if (existing) existing.href = imageData.windyUrl;
-    }
   }
 
   // Utility methods

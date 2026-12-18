@@ -91,6 +91,7 @@ import type { ImageryScene } from '@/generated/server/worldmonitor/imagery/v1/se
 import { isAllowedPreviewUrl } from '@/utils/imagery-preview';
 import { getCategoryStyle } from '@/services/webcams';
 import { mountWebcamPinButton } from '@/services/webcams/pinned-store';
+import { openWebcamViewer } from '@/components/map/webcam-viewer';
 import type { WebcamEntry, WebcamCluster } from '@/generated/client/worldmonitor/webcam/v1/service_client';
 import type { TrafficAnomaly as ProtoTrafficAnomaly, DdosLocationHit } from '@/generated/client/worldmonitor/infrastructure/v1/service_client';
 import { ddosLayerShares, ddosMarkerHex, ddosMarkerLayer, mergeDdosTargetLocations } from './ddos-map-locations';
@@ -1702,6 +1703,19 @@ export class GlobeMap {
         keywords: [],
         escalationScore: d.escalationScore as Hotspot['escalationScore'],
       });
+    }
+
+    if (d._kind === 'webcam') {
+      this.hideTooltip();
+      openWebcamViewer({
+        webcamId: d.webcamId,
+        title: d.title,
+        country: d.country,
+        category: d.category,
+        lat: d._lat,
+        lng: d._lng,
+      });
+      return;
     }
 
     if (d._kind === 'flight' && this.popup) {

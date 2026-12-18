@@ -3,6 +3,7 @@
  *
  * The layer mixes individual cameras (`WebcamEntry`) with server-side clusters
  * (`WebcamCluster`). Leaf clicks must open the public stream in a new tab and
+ * (MissoTech: now the in-app viewer instead of a new tab) and
  * consume the deck.gl pick so the MapLibreOverlay `onClick` does not double-fire.
  * Cluster clicks must never spawn N tabs — callers zoom/expand instead.
  *
@@ -88,7 +89,8 @@ export function dispatchWebcamLayerClick(
     return true;
   }
   if (isWebcamLeafMarker(obj)) {
-    openWebcamStreamInNewTab(resolveWebcamStreamUrl(obj), handlers.openWindow ?? defaultOpenWindow());
+    // MissoTech MT-WM-027: a leaf click opens the in-app viewer (onLeaf);
+    // no new browser tab to windy.com.
     handlers.onLeaf(obj);
     return true;
   }
