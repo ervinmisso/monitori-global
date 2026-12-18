@@ -18,7 +18,7 @@ export type PMTilesTheme = 'black' | 'dark' | 'grayscale' | 'light' | 'white';
 export const FALLBACK_DARK_STYLE = 'https://tiles.openfreemap.org/styles/dark';
 export const FALLBACK_LIGHT_STYLE = 'https://tiles.openfreemap.org/styles/positron';
 
-export type MapProvider = 'auto' | 'pmtiles' | 'openfreemap' | 'carto';
+export type MapProvider = 'auto' | 'pmtiles' | 'openfreemap' | 'carto' | 'satellite';
 
 const STORAGE_KEY = 'wm-map-provider';
 const THEME_STORAGE_PREFIX = 'wm-map-theme:';
@@ -43,6 +43,8 @@ function writeStorageValue(key: string, value: string): void {
 
 export const MAP_PROVIDER_OPTIONS: { value: MapProvider; label: string }[] = (() => {
   const opts: { value: MapProvider; label: string }[] = [];
+  // MT-WM-022 | Harta satelitore, e para dhe parazgjedhje ne kete fork.
+  opts.push({ value: 'satellite', label: 'Satelit (Esri World Imagery)' });
   if (hasTilesUrl) {
     opts.push({ value: 'auto', label: 'Auto (PMTiles → OpenFreeMap fallback)' });
     opts.push({ value: 'pmtiles', label: 'PMTiles (self-hosted)' });
@@ -61,6 +63,10 @@ const PMTILES_THEMES: { value: string; label: string }[] = [
 ];
 
 export const MAP_THEME_OPTIONS: Record<MapProvider, { value: string; label: string }[]> = {
+  satellite: [
+    { value: 'hybrid', label: 'Satelit me emra dhe kufij' },
+    { value: 'imagery', label: 'Vetem imazh satelitor' },
+  ],
   pmtiles: PMTILES_THEMES,
   auto: PMTILES_THEMES,
   openfreemap: [
@@ -75,6 +81,7 @@ export const MAP_THEME_OPTIONS: Record<MapProvider, { value: string; label: stri
 };
 
 const DEFAULT_THEME: Record<MapProvider, string> = {
+  satellite: 'hybrid',
   pmtiles: 'black',
   auto: 'black',
   openfreemap: 'dark',
@@ -89,7 +96,7 @@ export function getMapProvider(): MapProvider {
     }
     return stored;
   }
-  return hasTilesUrl ? 'auto' : 'openfreemap';
+  return 'satellite';
 }
 
 export function setMapProvider(provider: MapProvider): void {

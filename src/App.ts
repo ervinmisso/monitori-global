@@ -1517,6 +1517,19 @@ export class App {
         }
         localStorage.setItem(SQ_LAYOUT_KEY, 'done');
       }
+
+      // MT-WM-022 | Nje here per shfletues: harta satelitore behet aktive edhe
+      // aty ku eshte ruajtur furnizuesi i meparshem. Zgjedhjet e mevonshme te
+      // perdoruesit te Settings ruhen normalisht dhe nuk preken me.
+      const SQ_MAP_KEY = 'wm-sq-map-v1';
+      if (!localStorage.getItem(SQ_MAP_KEY)) {
+        try {
+          localStorage.setItem('wm-map-provider', 'satellite');
+        } catch {
+          // Pa localStorage vlen parazgjedhja, qe eshte tashme satelitore.
+        }
+        localStorage.setItem(SQ_MAP_KEY, 'done');
+      }
     }
 
     // Desktop key management panel must always remain accessible in Tauri.

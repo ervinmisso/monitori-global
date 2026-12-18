@@ -21,3 +21,16 @@
 .variant-switcher {
   display: none !important;
 }
+
+/* MT-WM-022 | Asnje lidhje jashte faqes: profili i autorit, GitHub-i,
+   "Download App", menuja e lidhjeve ne celular dhe asistenti WM Analyst
+   (i vetmi qe komunikonte me serverat e World Monitor). */
+.credit-link,
+.github-link,
+#footerDownloadMount,
+.site-footer-download-link,
+.mobile-menu-footer-links,
+a.mobile-menu-item[href^="https://x.com"],
+.analyst-hud-dock {
+  display: none !important;
+}

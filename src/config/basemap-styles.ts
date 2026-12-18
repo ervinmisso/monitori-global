@@ -57,6 +57,45 @@ export async function buildPMTilesStyle(flavor: PMTilesTheme): Promise<StyleSpec
   };
 }
 
+// MT-WM-022 | Harte satelitore: imazh real (Esri World Imagery) dhe, ne temen
+// 'hybrid', nje shtrese transparente me kufijte dhe emrat e vendeve.
+// Atribuimi kerkohet nga Esri; jepet si tekst, pa lidhje jashte faqes.
+const ESRI_IMAGERY_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const ESRI_REFERENCE_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+export const SATELLITE_LABEL_LAYER_ID = 'places_satellite_reference';
+
+export function buildSatelliteStyle(mapTheme: string): StyleSpecification {
+  const withLabels = mapTheme !== 'imagery';
+  const style: StyleSpecification = {
+    version: 8,
+    glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources: {
+      'satellite-imagery': {
+        type: 'raster',
+        tiles: [ESRI_IMAGERY_TILES],
+        tileSize: 256,
+        maxzoom: 19,
+        attribution: 'Imazhet: Esri, Maxar, Earthstar Geographics',
+      },
+    },
+    layers: [
+      { id: 'satellite-background', type: 'background', paint: { 'background-color': '#0b1a2a' } },
+      { id: 'satellite-imagery', type: 'raster', source: 'satellite-imagery' },
+    ],
+  };
+  if (withLabels) {
+    style.sources['satellite-reference'] = {
+      type: 'raster',
+      tiles: [ESRI_REFERENCE_TILES],
+      tileSize: 256,
+      maxzoom: 19,
+      attribution: 'Kufijte dhe emrat: Esri',
+    };
+    style.layers.push({ id: SATELLITE_LABEL_LAYER_ID, type: 'raster', source: 'satellite-reference' });
+  }
+  return style;
+}
+
 const CARTO_DARK = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
 const CARTO_VOYAGER = 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json';
 const CARTO_POSITRON = 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
@@ -82,6 +121,8 @@ async function tryBuildRegisteredPMTilesStyle(flavor: PMTilesTheme): Promise<Sty
 export async function getStyleForProvider(provider: MapProvider, mapTheme: string): Promise<StyleSpecification | string> {
   const lightFallback = isLightMapTheme(mapTheme);
   switch (provider) {
+    case 'satellite':
+      return buildSatelliteStyle(mapTheme);
     case 'pmtiles': {
       const style = await tryBuildRegisteredPMTilesStyle(asPMTilesTheme(mapTheme));
       if (style) return style;

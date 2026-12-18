@@ -18,7 +18,10 @@ export function findFirstPlaceLabelLayerId(map: LabelMap | null | undefined): st
   const layers = map.getStyle()?.layers;
   if (!layers) return undefined;
   for (const layer of layers) {
-    if (layer.type !== 'symbol') continue;
+    // MT-WM-022 | Harta satelitore i ka emrat ne nje shtrese raster me kete id;
+    // pa kete, zonat e konfliktit do te vizatoheshin mbi emrat e vendeve.
+    const satelliteLabels = layer.type === 'raster' && layer.id === 'places_satellite_reference';
+    if (layer.type !== 'symbol' && !satelliteLabels) continue;
     if (!PLACE_LABEL_PATTERN.test(layer.id)) continue;
     if (map.getLayer && !map.getLayer(layer.id)) continue;
     return layer.id;
