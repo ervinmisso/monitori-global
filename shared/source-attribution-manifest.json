@@ -14987,6 +14987,20 @@
       ]
     },
     {
+      "host": "tile.googleapis.com",
+      "provider": "tile.googleapis.com",
+      "kind": "structured",
+      "observed": true,
+      "license": "Excluded: first-party, control-plane, UI, or rendering transport",
+      "attribution": "Excluded from the external-provider count: not an ingested upstream dataset.",
+      "status": "excluded",
+      "references": [
+        {
+          "path": "api/mt-traffic-tile.js"
+        }
+      ]
+    },
+    {
       "host": "tiles.openfreemap.org",
       "provider": "tiles.openfreemap.org",
       "kind": "structured",

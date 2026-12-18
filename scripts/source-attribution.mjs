@@ -1644,6 +1644,7 @@ const EXCLUDED_HOSTS = new Set([
   // e kufijve/emrave): transport per vizatimin e hartes, si CARTO dhe
   // OpenFreeMap, jo te dhena te grumbulluara.
   'server.arcgisonline.com',
+  'tile.googleapis.com',
   // Video-page URLs and embeds are presentation transport, not ingested
   // upstream datasets; keep them out of the provider count like native HLS.
   // The channel /live page reader (scripts/lib/live-video-channel-live.mjs)
